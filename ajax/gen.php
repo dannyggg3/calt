@@ -38,6 +38,17 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
     "'".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
     "' ".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-check"></i></button>'."',";
                      
+    //variables limpiar js
+
+    $limpiarJS='$("#'.$idprincipal.'").val("");';
+
+
+    //variables mostrar js
+    $mostrarJS='$("#'.$idprincipal.'").val(data.'.$idprincipal.');';
+
+    
+   
+
 
      while ($num_modelo < count($atributos)) {
        $modelosVariable.='$'.$atributos[$num_modelo].',';
@@ -51,10 +62,36 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
        {
         $imagen=true;
         $nombreAtributoImagen=$atributos[$num_modelo];
-       }
+        $limpiarJS.='$("#imagenactual").val("");';
+        $limpiarJS.='$("#imagenmuestra").attr("src", "");';
+        $limpiarJS.='$("#imagenmuestra").hide();';
+
+        
+
+        //mostrar
+        $mostrarJS.='$("#imagenmuestra").show();';
+        $mostrarJS.='$("#imagenmuestra").attr("src", "../files/'.$idtabla.'/" + data.'.$nombreAtributoImagen.');';
+        $mostrarJS.='$("#imagenactual").val(data.'.$nombreAtributoImagen.');';
+     
+        
+
+
         //listar
-            
+        $variablesListar.='"'.($num_modelo+1).'"=>'."'".'<img class="thumbnail zoom" src="../files/'.$idtabla.'/'."'.".'$reg->'.$nombreAtributoImagen.''.".'".'" height="50px" width="50px">'."'".',';
+
+       }
+       else{
+          //listar   
         $variablesListar.='"'.($num_modelo+1).'"=>$reg->'.$atributos[$num_modelo].',';
+         //mostrar 
+         $mostrarJS.='$("#'.$atributos[$num_modelo].'").val(data.'.$atributos[$num_modelo].');';
+         
+       }
+        
+        //limpiar js
+        $limpiarJS.='$("#'.$atributos[$num_modelo].'").val("");';
+
+       
       
        $num_modelo=$num_modelo+1;
      }
@@ -190,9 +227,9 @@ if($imagen==true)
  				);
  		}
  		$results = array(
- 			"sEcho"=>1, //Información para el datatables
- 			"iTotalRecords"=>count($data), //enviamos el total registros al datatable
- 			"iTotalDisplayRecords"=>count($data), //enviamos el total registros a visualizar
+ 			"sEcho"=>1, 
+ 			"iTotalRecords"=>count($data), 
+ 			"iTotalDisplayRecords"=>count($data), 
  			"aaData"=>$data);
  		echo json_encode($results);
 
@@ -200,10 +237,10 @@ if($imagen==true)
     
     case '."'mostrar".$idtabla."'".':
      $rspta=$'.$idtabla.'->select();
-     echo "<option value="" > -- SELECCIONE --- </option>";
+     echo '."'".'<option value="" > -- SELECCIONE --- </option>'."'".';
      while ($reg = $rspta->fetch_object())
              {
-                
+               echo '."'".'<option value"'."'.".'$reg->'.$idprincipal.'.'."'".'">'."'.".'$reg->'.$atributos[0].'.'."'".'</option>'."'".';
 
              }
 	break;
@@ -217,12 +254,174 @@ if($imagen==true)
 
 
 
+####-------------------------------------------------SCRIPT------------------------------------------------------#########
+$miJs = fopen("../vistas/scripts/".$idtabla.".js", "w") or die("No se puede abrir/crear el archivo!");
+
+$js='
+
+var tabla;
+
+function init() {
+    console.log("entra al js");
+    mostrarform(false);
+    listar();
+
+    $("#formulario").on("submit", function(e) {
+        guardaryeditar(e);
+    });
+
+    $("#imagenmuestra").hide();
+}
+
+function limpiar() {
+  '.$limpiarJS.'
+}
+
+function mostrarform(flag) {
+  limpiar();
+  if (flag) {
+      $("#listadoregistros").hide();
+      $("#formularioregistros").show();
+      $("#btnGuardar").prop("disabled", false);
+      $("#btnagregar").hide();
+  } else {
+      $("#listadoregistros").show();
+      $("#formularioregistros").hide();
+      $("#btnagregar").show();
+  }
+}
+
+function cancelarform() {
+  limpiar();
+  mostrarform(false);
+}
+
+function listar() {
+  tabla = $("#tbllistado").dataTable({
+      "aProcessing": true, 
+      "aServerSide": true, 
+      dom: "Bfrtip", 
+      buttons: [{
+              extend: "pdfHtml5",
+              title: "'.ucwords($idtabla).'"
+          },
+          "copyHtml5",
+          "excelHtml5",
+          "csvHtml5"
+      ],
+      "ajax": {
+          url: "../ajax/'.$idtabla.'.php?op=listar",
+          type: "get",
+          dataType: "json",
+          error: function(e) {
+              console.log(e.responseText);
+          }
+      },
+      "bDestroy": true,
+      "iDisplayLength": 20, 
+      "order": [
+              [0, "desc"]
+          ]
+  }).DataTable();
+}
+
+function guardaryeditar(e) {
+  e.preventDefault();
+  $("#btnGuardar").prop("disabled", true);
+  var formData = new FormData($("#formulario")[0]);
+  $.ajax({
+      url: "../ajax/'.$idtabla.'.php?op=guardaryeditar",
+      type: "POST",
+      data: formData,
+      contentType: false,
+      processData: false,
+      success: function(datos) {
+          if (datos) {
+              swal("GUARDADO", "Sus datos han sido guardado", "success");
+              mostrarform(false);
+              tabla.ajax.reload();
+          } else {
+              swal("ERROR", "Revise los datos", "error");
+              mostrarform(false);
+              tabla.ajax.reload();
+          }
+      }
+  });
+  limpiar();
+}
+
+function mostrar('.$idprincipal.') {
+  $.post("../ajax/'.$idtabla.'.php?op=mostrar", { '.$idprincipal.': '.$idprincipal.' }, function(data, status) {
+      data = JSON.parse(data);
+      mostrarform(true);
+    '.$mostrarJS.'
+  });
+}
+
+function desactivar('.$idprincipal.') {
+  swal({
+          title: "Desactivar!",
+          text: "¿Está Seguro de desactivar?",
+          icon: "warning",
+          buttons: true,
+          dangerMode: true,
+      })
+      .then((willDelete) => {
+          if (willDelete) {
+              $.post("../ajax/'.$idtabla.'.php?op=desactivar", { '.$idprincipal.': '.$idprincipal.' }, function(e) {
+                  if (e) {
+                      swal("Desactivado", "Sus datos han sido Desactivados", "success");
+                      mostrarform(false);
+                      tabla.ajax.reload();
+                  } else {
+                      swal("ERROR", "Revise los datos", "error");
+                      mostrarform(false);
+                      tabla.ajax.reload();
+                  }
+              });
+          } else {
+          }
+      });
+}
+
+function activar('.$idprincipal.') {
+  swal({
+          title: "Activar!",
+          text: "¿Está Seguro de activar?",
+          icon: "warning",
+          buttons: true,
+          dangerMode: true,
+      })
+      .then((willDelete) => {
+          if (willDelete) {
+              $.post("../ajax/'.$idtabla.'.php?op=activar", { '.$idprincipal.': '.$idprincipal.' }, function(e) {
+                  if (e) {
+                      swal("Activado", "Sus datos han sido Desactivados", "success");
+                      mostrarform(false);
+                      tabla.ajax.reload();
+                  } else {
+                      swal("ERROR", "Revise los datos", "error");
+                      mostrarform(false);
+                      tabla.ajax.reload();
+                  }
+              });
+          } else {}
+      });
+}
+init();
+
+';
+
+
 fwrite($miModelo, $modelo);
 fclose($miModelo);
 ####---------------------##
 fwrite($miAjax, $ajax);
 fclose($miAjax);
 ####---------------------##
+fwrite($miJs, $js);
+fclose($miJs);
+
 
 echo $modelo;
     break;
