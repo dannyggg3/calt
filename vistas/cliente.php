@@ -3,10 +3,12 @@
 require 'header.php';
 ?>
    <div class="box box-block bg-white" id="listadoregistros">
-	<h5 class="m-b-1 primary">Clientes <button type="submit" class="btn btn-outline-primary btn-rounded m-r-0-5" id="btnagregar" onclick="mostrarform(true)">Nuevo<i class="ti-plus m-l-0-5"></i></button></h5>
+<!-- titulo del formulario -->
+   <h5 class="m-b-1 primary">Clientes <button type="submit" class="btn btn-outline-primary btn-rounded m-r-0-5" id="btnagregar" onclick="mostrarform(true)">Nuevo<i class="ti-plus m-l-0-5"></i></button></h5>
     <div class="table-responsive" >
     <table id="tbllistado" class="table table-sm table-striped table-bordered dataTable" role="grid" aria-describedby="table-2_info">
     <thead>
+      <!-- titulos de las tablas -->
       <th>Opciones</th>
         <th>Cédula</th>
         <th>Codigo</th>
@@ -36,6 +38,8 @@ require 'header.php';
     </div>
     </div>
 
+<!-- FINALIZA LA TABLAS Y SE MUESTRA EL FORMULARIO PARA LLENAR LOS DATOS -->
+
     <div class="box box-block bg-white" id="formularioregistros">
 
     <h5 class="m-b-1 primary">FORMULARIO CLIENTE</h5>
@@ -43,11 +47,14 @@ require 'header.php';
     <form name="formulario" id="formulario" method="POST">
                          
     <div class="row ">
+
+        <!-- EMPIEZA LA CAJA DE TEXTO -->
          <div class="form-group  col-lg-3 col-md-3 col-sm-3 col-xs-12">
             <label>Cédula(*):</label>
             <input type="hidden" name="idcliente" id="idcliente">
             <input type="text" class="form-control" name="cedula_cliente" id="cedula_cliente"  required>
           </div>
+          <!-- FIN DE LA CAJA DE TEXTO -->
                     
          <div class="form-group col-lg-3 col-md-3 col-sm-3 col-xs-12">
            <label>Código(*):</label>
@@ -89,7 +96,7 @@ require 'header.php';
          </div>
 
     </div>
-
+<!-- BOTONES DE UARDAR Y CANCELAR -->
 
     <button class="btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
     <button class="btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>

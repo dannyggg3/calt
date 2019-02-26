@@ -2,8 +2,8 @@
 
 var tabla;
 
-function init() {
-    console.log("entra al js");
+function inico() {
+   // console.log("entra al js");
     mostrarform(false);
     listar();
 
@@ -17,7 +17,16 @@ function init() {
 }
 
 function limpiar() {
-  $("#idcliente").val("");$("#cedula_cliente").val("");$("#codigo_cliente").val("");$("#nombre_cliente").val("");$("#telefono_cliente").val("");$("#ciudad_cliente").val("");$("#direccion_cliente").val("");$("#cargo_cliente").val("");$("#email_cliente").val("");
+    //$ "#" jquery llamas a las cajas de dexto por el id
+  $("#idcliente").val("");
+  $("#cedula_cliente").val("");
+  $("#codigo_cliente").val("");
+  $("#nombre_cliente").val("");
+  $("#telefono_cliente").val("");
+  $("#ciudad_cliente").val("");
+  $("#direccion_cliente").val("");
+  $("#cargo_cliente").val("");
+  $("#email_cliente").val("");
 }
 
 function mostrarform(flag) {
@@ -39,6 +48,8 @@ function cancelarform() {
   mostrarform(false);
 }
 
+//data table
+
 function listar() {
   tabla = $("#tbllistado").dataTable({
     responsive:true,
@@ -53,6 +64,7 @@ function listar() {
           "excelHtml5",
           "csvHtml5"
       ],
+     //ajax metodo post ara cojes los datos pero envio por get la variable op
       "ajax": {
           url: "../ajax/cliente.php?op=listar",
           type: "get",
@@ -98,7 +110,9 @@ function mostrar(idcliente) {
   $.post("../ajax/cliente.php?op=mostrar", { idcliente: idcliente }, function(data, status) {
       data = JSON.parse(data);
       mostrarform(true);
-    $("#idcliente").val(data.idcliente);$("#cedula_cliente").val(data.cedula_cliente);$("#codigo_cliente").val(data.codigo_cliente);$("#nombre_cliente").val(data.nombre_cliente);$("#telefono_cliente").val(data.telefono_cliente);$("#ciudad_cliente").val(data.ciudad_cliente);$("#direccion_cliente").val(data.direccion_cliente);$("#cargo_cliente").val(data.cargo_cliente);$("#email_cliente").val(data.email_cliente);
+    $("#idcliente").val(data.idcliente);
+    $("#cedula_cliente").val(data.cedula_cliente);
+    $("#codigo_cliente").val(data.codigo_cliente);$("#nombre_cliente").val(data.nombre_cliente);$("#telefono_cliente").val(data.telefono_cliente);$("#ciudad_cliente").val(data.ciudad_cliente);$("#direccion_cliente").val(data.direccion_cliente);$("#cargo_cliente").val(data.cargo_cliente);$("#email_cliente").val(data.email_cliente);
   });
 }
 
@@ -152,5 +166,5 @@ function activar(idcliente) {
           } else {}
       });
 }
-init();
+inico();
 

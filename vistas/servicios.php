@@ -30,7 +30,7 @@ require "header.php";
        </div><div class="form-group">
          <label for="laboratorio_idlaboratorio">Laboratorio</label>
          <!-- <input type="text" class="form-control" id="laboratorio_idlaboratorio" name="laboratorio_idlaboratorio" required"> -->
-         <select id="laboratorio_idlaboratorio" name="laboratorio_idlaboratorio" class="form-control selectpicker" data-live-search="true"  required></select>                           
+         <select id="laboratorio_idlaboratorio" name="laboratorio_idlaboratorio" class="form-control select2-selection__rendered selectpicker" data-live-search="true"  required></select>                           
        </div><div class="form-group">
          <label for="unidad_idunidad">Unidad</label>
          <!-- <input type="text" class="form-control" id="unidad_idunidad" name="unidad_idunidad" required"> -->
@@ -38,7 +38,7 @@ require "header.php";
        </div><div class="form-group">
          <label for="tiempo_entrega_idtiempo_entrega">Tiempo de entrega</label>
          <!-- <input type="text" class="form-control" id="tiempo_entrega_idtiempo_entrega" name="tiempo_entrega_idtiempo_entrega" required"> -->
-         <select id="tiempo_entrega_idtiempo_entrega" name="tiempo_entrega_idtiempo_entrega" class="form-control selectpicker" data-live-search="true"  required></select> 
+         <select id="tiempo_entrega_idtiempo_entrega" name="tiempo_entrega_idtiempo_entrega" class="form-control select2-search--inline selectpicker" data-live-search="true"  required></select> 
        </div><div class="form-group">
          <label for="precio_muestra_idprecio_muestra">Precio de la muestra</label>
          <!-- <input type="text" class="form-control" id="precio_muestra_idprecio_muestra" name="precio_muestra_idprecio_muestra" required"> -->

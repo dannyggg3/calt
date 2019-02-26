@@ -9,7 +9,7 @@
 		<meta name="author" content="">
 
 		<!-- Title -->
-		<title>CARTUL</title>
+		<title>CALTU</title>
 
 		<!-- Vendor CSS -->
 		<link rel="stylesheet" href="../public/vendor/bootstrap/css/bootstrap.min.css">
@@ -29,6 +29,8 @@
 		<link rel="stylesheet" href="../public/vendor/DataTables/Buttons/css/buttons.dataTables.min.css">
 		<link rel="stylesheet" href="../public/vendor/DataTables/Buttons/css/buttons.bootstrap4.min.css">
 		<link rel="stylesheet" href="../public/vendor/bootstrap-select/bootstrap-select.min.css">
+
+		
 
 		<link rel="stylesheet" href="../public/vendor/sweetalert2/sweetalert2.min.css">
 
@@ -56,26 +58,30 @@
 						<li class="with-sub">
 							<a href="#" class="waves-effect  waves-light">
 								<span class="s-caret"><i class="fa fa-angle-down"></i></span>
-								<span class="tag tag-danger">7</span>
 								<span class="s-icon"><i class="ti-package"></i></span>
-								<span class="s-text">Almacen</span>
+								<span class="s-text">Solicitantes</span>
 							</a>
 							<ul>
-								<li><a href="widgets-blog.html">Categorias</a></li>
-								<li><a href="widgets-social.html">Articulos</a></li>
+								<li><a href="cliente.php">Clientes</a></li>
+								<li><a href="empresa.php">Empresas</a></li>
 							</ul>
 						</li>
 						
 						<li class="with-sub">
 							<a href="#" class="waves-effect  waves-light">
 								<span class="s-caret"><i class="fa fa-angle-down"></i></span>
-								<span class="tag tag-purple">12</span>
 								<span class="s-icon"><i class="ti-paint-bucket"></i></span>
-								<span class="s-text">Compras</span>
+								<span class="s-text">Ensayos</span>
 							</a>
 							<ul>
-								<li><a href="ui-buttons.html">Ingresos</a></li>
-								<li><a href="ui-dropdowns.html">Proveedores</a></li>
+								<li><a href="servicios.php">Ensayos</a></li>
+								<li><a href="laboratorio.php">Laboratorios</a></li>
+								<li><a href="unidad.php">Unidades</a></li>
+								<li><a href="metodo_ensayo.php">Metodos</a></li>
+								<li><a href="norma_requisito.php">Normas</a></li>
+								<li><a href="tiempo_entrega.php">Tiempo de entrega</a></li>
+								<li><a href="tipo_muestra.php">Numero de muestra</a></li>
+								<li><a href="precio_muestra.php">Precio</a></li>
 							</ul>
 						</li>
 						<li class="with-sub">

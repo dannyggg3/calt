@@ -6,6 +6,14 @@
     
 $cliente=new Cliente();
 
+// if(isset($_POST["idcliente"]))
+// {
+//   $idcliente=limpiarCadena($_POST["idcliente"]):
+// }
+// else{
+//   $idcliente="";
+// }
+
 $idcliente=isset($_POST["idcliente"])? limpiarCadena($_POST["idcliente"]):"";
 $cedula_cliente=isset($_POST["cedula_cliente"])? limpiarCadena($_POST["cedula_cliente"]):"";
 $codigo_cliente=isset($_POST["codigo_cliente"])? limpiarCadena($_POST["codigo_cliente"]):"";
@@ -17,10 +25,13 @@ $cargo_cliente=isset($_POST["cargo_cliente"])? limpiarCadena($_POST["cargo_clien
 $email_cliente=isset($_POST["email_cliente"])? limpiarCadena($_POST["email_cliente"]):"";
 
 switch ($_GET["op"]){
+
     case 'guardaryeditar':
 
     if (empty($idcliente)){
         $rspta=$cliente->insertar($cedula_cliente,$codigo_cliente,$nombre_cliente,$telefono_cliente,$ciudad_cliente,$direccion_cliente,$cargo_cliente,$email_cliente);
+     
+        //rspta= si se ejecuto la consulta va a ser igual a 1 y si ubo un erro 0
         echo $rspta;
     }
     else {
@@ -49,9 +60,26 @@ switch ($_GET["op"]){
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
- 				"0"=>($reg->estado)?'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="desactivar('.$reg->idcliente.')"><i class="fa fa-close"></i></button>':'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="activar('.$reg->idcliente.')"><i class="fa fa-check"></i></button>',"1"=>$reg->cedula_cliente,"2"=>$reg->codigo_cliente,"3"=>$reg->nombre_cliente,"4"=>$reg->telefono_cliente,"5"=>$reg->ciudad_cliente,"6"=>$reg->direccion_cliente,"7"=>$reg->cargo_cliente,"8"=>$reg->email_cliente,"9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
+
+        //si el estado es 0 me muestra el boton para activar y si es 1 me muestra el boton para desactivar
+
+         "0"=>($reg->estado)?'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'
+         .' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="desactivar('.$reg->idcliente.')"><i class="fa fa-close"></i></button>'
+         :'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.
+         ' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="activar('.$reg->idcliente.')"><i class="fa fa-check"></i></button>',
+         "1"=>$reg->cedula_cliente,
+         "2"=>$reg->codigo_cliente,
+         "3"=>$reg->nombre_cliente,
+         "4"=>$reg->telefono_cliente,
+         "5"=>$reg->ciudad_cliente,
+         "6"=>$reg->direccion_cliente,
+         "7"=>$reg->cargo_cliente,
+         "8"=>$reg->email_cliente,
+         "9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>'
+         :'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
  				);
- 		}
+     }
+     //envio loos datos del array al datatable
  		$results = array(
  			"sEcho"=>1, 
  			"iTotalRecords"=>count($data), 
@@ -61,6 +89,8 @@ switch ($_GET["op"]){
 
     break;
     
+
+      //listar en los select
     case 'mostrarcliente':
      $rspta=$cliente->select();
      echo '<option value="" > -- SELECCIONE --- </option>';
