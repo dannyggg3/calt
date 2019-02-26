@@ -43,6 +43,8 @@
 		<script type="text/javascript" src="../public/vendor/DataTables/Buttons/js/buttons.print.min.js"></script>
 		<script type="text/javascript" src="../public/vendor/DataTables/Buttons/js/buttons.colVis.min.js"></script>
 		<script type="text/javascript" src="../public/vendor/sweetalert2/sweetalert2.min.js"></script>
+		<script type="text/javascript" src="../public/vendor/bootstrap-select/bootstrap-select.min.js"></script>
+	
 
 		<script type="text/javascript" src="../public/js/app.js"></script>
 		

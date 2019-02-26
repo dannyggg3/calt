@@ -50,7 +50,7 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
     $thead='<th>Opciones</th>';
 
     //inputs
-    $inputs='<div class="form-group  col-lg-3 col-md-3 col-sm-3 col-xs-12">
+    $inputs='<div class="form-group">
     <input type="hidden" name="'.$idprincipal.'" id="'.$idprincipal.'">
   </div>';
    

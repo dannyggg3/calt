@@ -9,7 +9,7 @@
 		<meta name="author" content="">
 
 		<!-- Title -->
-		<title>Neptune</title>
+		<title>CARTUL</title>
 
 		<!-- Vendor CSS -->
 		<link rel="stylesheet" href="../public/vendor/bootstrap/css/bootstrap.min.css">
@@ -28,6 +28,7 @@
 		<link rel="stylesheet" href="../public/vendor/DataTables/Responsive/css/responsive.bootstrap4.min.css">
 		<link rel="stylesheet" href="../public/vendor/DataTables/Buttons/css/buttons.dataTables.min.css">
 		<link rel="stylesheet" href="../public/vendor/DataTables/Buttons/css/buttons.bootstrap4.min.css">
+		<link rel="stylesheet" href="../public/vendor/bootstrap-select/bootstrap-select.min.css">
 
 		<link rel="stylesheet" href="../public/vendor/sweetalert2/sweetalert2.min.css">
 
