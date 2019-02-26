@@ -33,10 +33,10 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
 
     //variables listar
 
-    $variablesListar='"0"=>($reg->estado)?'."'".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
-    "' ".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-close"></i></button>'."':".
-    "'".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
-    "' ".'<button class="btn btn-info btn-outline btn-circle btn-sm m-r-5" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-check"></i></button>'."',";
+    $variablesListar='"0"=>($reg->estado)?'."'".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
+    "' ".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-close"></i></button>'."':".
+    "'".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
+    "' ".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-check"></i></button>'."',";
                      
     //variables limpiar js
 
@@ -46,7 +46,13 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
     //variables mostrar js
     $mostrarJS='$("#'.$idprincipal.'").val(data.'.$idprincipal.');';
 
-    
+    //thead
+    $thead='<th>Opciones</th>';
+
+    //inputs
+    $inputs='<div class="form-group  col-lg-3 col-md-3 col-sm-3 col-xs-12">
+    <input type="hidden" name="'.$idprincipal.'" id="'.$idprincipal.'">
+  </div>';
    
 
 
@@ -56,7 +62,7 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
        $modeloVariableSQL.="'$".$atributos[$num_modelo]."',";
        $modeloVariableEditarSQL.=$atributos[$num_modelo]."='$".$atributos[$num_modelo]."',";
        $ajaxVariables.='$'.$atributos[$num_modelo].'=isset($_POST["'.$atributos[$num_modelo].'"])? limpiarCadena($_POST["'.$atributos[$num_modelo].'"]):"";';
-
+       $thead.='<th>'.$atributos[$num_modelo].'</th>';
        //imagen
        if($tipoatributo[$num_modelo]=="1")
        {
@@ -65,39 +71,41 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
         $limpiarJS.='$("#imagenactual").val("");';
         $limpiarJS.='$("#imagenmuestra").attr("src", "");';
         $limpiarJS.='$("#imagenmuestra").hide();';
-
-        
-
         //mostrar
         $mostrarJS.='$("#imagenmuestra").show();';
         $mostrarJS.='$("#imagenmuestra").attr("src", "../files/'.$idtabla.'/" + data.'.$nombreAtributoImagen.');';
         $mostrarJS.='$("#imagenactual").val(data.'.$nombreAtributoImagen.');';
-     
-        
-
-
         //listar
         $variablesListar.='"'.($num_modelo+1).'"=>'."'".'<img class="thumbnail zoom" src="../files/'.$idtabla.'/'."'.".'$reg->'.$nombreAtributoImagen.''.".'".'" height="50px" width="50px">'."'".',';
-
-       }
+      
+      
+        $inputs.='<div class="form-group">
+        <input type="file" class="form-control" name="'.$nombreAtributoImagen.'" id="'.$nombreAtributoImagen.'">
+        <input type="hidden" name="imagenactual" id="imagenactual">
+        <img src="" width="150px" height="120px" id="imagenmuestra">
+        </div>';
+      }
        else{
           //listar   
         $variablesListar.='"'.($num_modelo+1).'"=>$reg->'.$atributos[$num_modelo].',';
          //mostrar 
-         $mostrarJS.='$("#'.$atributos[$num_modelo].'").val(data.'.$atributos[$num_modelo].');';
-         
+         $mostrarJS.='$("#'.$atributos[$num_modelo].'").val(data.'.$atributos[$num_modelo].');'; 
+
+         //inputs
+         $inputs.='<div class="form-group">
+         <label for="'.$atributos[$num_modelo].'">'.$atributos[$num_modelo].'</label>
+         <input type="text" class="form-control" id="'.$atributos[$num_modelo].'" name="'.$atributos[$num_modelo].'" required">
+       </div>';
        }
-        
         //limpiar js
         $limpiarJS.='$("#'.$atributos[$num_modelo].'").val("");';
-
-       
-      
        $num_modelo=$num_modelo+1;
      }
 
-     $variablesListar.='"'.($num_modelo+1).'"=>($reg->estado)?'."'".'<span class="label label-success label-rouded">Activado</span>'."':".
-     "'".'<span class="label label-danger label-rouded">Desactivado</span>'."'";
+     $variablesListar.='"'.($num_modelo+1).'"=>($reg->estado)?'."'".'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>'."':".
+     "'".'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'."'";
+
+     $thead.='<th>Estado</th>';
 
      //
 
@@ -219,7 +227,7 @@ if($imagen==true)
     break;
     
     case '."'listar'".':
-		$rspta=$alumnos->listar();
+		$rspta=$'.$idtabla.'->listar();
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
@@ -251,8 +259,45 @@ if($imagen==true)
     ';
 
 ####-------------------------------------------------VISTA------------------------------------------------------#########
+$miVista = fopen("../vistas/".$idtabla.".php", "w") or die("No se puede abrir/crear el archivo!");
 
+$vista='
+<?php
+require "header.php";
+?>
+<div class="box box-block bg-white" id="listadoregistros">
+<h5 class="m-b-1 primary">'.$idtabla.' <button type="submit" class="btn btn-outline-primary btn-rounded m-r-0-5" id="btnagregar" onclick="mostrarform(true)">Nuevo<i class="ti-plus m-l-0-5"></i></button></h5>
+  <div class="table-responsive" >
+  <table id="tbllistado" class="table table-sm table-striped table-bordered dataTable" role="grid" aria-describedby="table-2_info">
+  <thead>
+  '.$thead.'
+  </thead>
+  <tbody>                            
+  </tbody>
+  <tfoot>
+  '.$thead.'
+  </tfoot>
+  </table>
+  </div>
+  </div>
+  <div class="box box-block bg-white" id="formularioregistros">
 
+    <h5 class="m-b-1 primary">FORMULARIO '.$idtabla.'</h5>
+
+    <form name="formulario" id="formulario" method="POST">
+    '.$inputs.'
+    <button class="btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
+    <button class="btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
+
+    </form>
+    </div>
+
+<?php
+require "footer.php";
+?>
+<script type="text/javascript" src="scripts/'.$idtabla.'.js"></script>
+
+';
 
 ####-------------------------------------------------SCRIPT------------------------------------------------------#########
 $miJs = fopen("../vistas/scripts/".$idtabla.".js", "w") or die("No se puede abrir/crear el archivo!");
@@ -418,6 +463,9 @@ fclose($miModelo);
 ####---------------------##
 fwrite($miAjax, $ajax);
 fclose($miAjax);
+####---------------------##
+fwrite($miVista, $vista);
+fclose($miVista);
 ####---------------------##
 fwrite($miJs, $js);
 fclose($miJs);

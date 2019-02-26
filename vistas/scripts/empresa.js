@@ -15,7 +15,7 @@ function init() {
 }
 
 function limpiar() {
-  $("#idalumno").val("");$("#cedula").val("");$("#nombre").val("");$("#direccion").val("");$("#telefono").val("");$("#imagenactual").val("");$("#imagenmuestra").attr("src", "");$("#imagenmuestra").hide();$("#imagen").val("");
+  $("#idempresa").val("");$("#ruc_empresa").val("");$("#codigo_empresa").val("");$("#nombre_empresa").val("");$("#ciudad_empresa").val("");$("#direccion_empresa").val("");$("#telefono_empresa").val("");$("#email_empresa").val("");
 }
 
 function mostrarform(flag) {
@@ -44,14 +44,14 @@ function listar() {
       dom: "Bfrtip", 
       buttons: [{
               extend: "pdfHtml5",
-              title: "Alumnos"
+              title: "Empresa"
           },
           "copyHtml5",
           "excelHtml5",
           "csvHtml5"
       ],
       "ajax": {
-          url: "../ajax/alumnos.php?op=listar",
+          url: "../ajax/empresa.php?op=listar",
           type: "get",
           dataType: "json",
           error: function(e) {
@@ -71,7 +71,7 @@ function guardaryeditar(e) {
   $("#btnGuardar").prop("disabled", true);
   var formData = new FormData($("#formulario")[0]);
   $.ajax({
-      url: "../ajax/alumnos.php?op=guardaryeditar",
+      url: "../ajax/empresa.php?op=guardaryeditar",
       type: "POST",
       data: formData,
       contentType: false,
@@ -91,15 +91,15 @@ function guardaryeditar(e) {
   limpiar();
 }
 
-function mostrar(idalumno) {
-  $.post("../ajax/alumnos.php?op=mostrar", { idalumno: idalumno }, function(data, status) {
+function mostrar(idempresa) {
+  $.post("../ajax/empresa.php?op=mostrar", { idempresa: idempresa }, function(data, status) {
       data = JSON.parse(data);
       mostrarform(true);
-    $("#idalumno").val(data.idalumno);$("#cedula").val(data.cedula);$("#nombre").val(data.nombre);$("#direccion").val(data.direccion);$("#telefono").val(data.telefono);$("#imagenmuestra").show();$("#imagenmuestra").attr("src", "../files/alumnos/" + data.imagen);$("#imagenactual").val(data.imagen);
+    $("#idempresa").val(data.idempresa);$("#ruc_empresa").val(data.ruc_empresa);$("#codigo_empresa").val(data.codigo_empresa);$("#nombre_empresa").val(data.nombre_empresa);$("#ciudad_empresa").val(data.ciudad_empresa);$("#direccion_empresa").val(data.direccion_empresa);$("#telefono_empresa").val(data.telefono_empresa);$("#email_empresa").val(data.email_empresa);
   });
 }
 
-function desactivar(idalumno) {
+function desactivar(idempresa) {
   swal({
           title: "Desactivar!",
           text: "¿Está Seguro de desactivar?",
@@ -109,7 +109,7 @@ function desactivar(idalumno) {
       })
       .then((willDelete) => {
           if (willDelete) {
-              $.post("../ajax/alumnos.php?op=desactivar", { idalumno: idalumno }, function(e) {
+              $.post("../ajax/empresa.php?op=desactivar", { idempresa: idempresa }, function(e) {
                   if (e) {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
@@ -125,7 +125,7 @@ function desactivar(idalumno) {
       });
 }
 
-function activar(idalumno) {
+function activar(idempresa) {
   swal({
           title: "Activar!",
           text: "¿Está Seguro de activar?",
@@ -135,7 +135,7 @@ function activar(idalumno) {
       })
       .then((willDelete) => {
           if (willDelete) {
-              $.post("../ajax/alumnos.php?op=activar", { idalumno: idalumno }, function(e) {
+              $.post("../ajax/empresa.php?op=activar", { idempresa: idempresa }, function(e) {
                   if (e) {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);

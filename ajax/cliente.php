@@ -1,0 +1,77 @@
+
+<?php
+    require_once "../modelos/Cliente.php";
+//if (strlen(session_id()) < 1)
+//    session_start();
+    
+$cliente=new Cliente();
+
+$idcliente=isset($_POST["idcliente"])? limpiarCadena($_POST["idcliente"]):"";
+$cedula_cliente=isset($_POST["cedula_cliente"])? limpiarCadena($_POST["cedula_cliente"]):"";
+$codigo_cliente=isset($_POST["codigo_cliente"])? limpiarCadena($_POST["codigo_cliente"]):"";
+$nombre_cliente=isset($_POST["nombre_cliente"])? limpiarCadena($_POST["nombre_cliente"]):"";
+$telefono_cliente=isset($_POST["telefono_cliente"])? limpiarCadena($_POST["telefono_cliente"]):"";
+$ciudad_cliente=isset($_POST["ciudad_cliente"])? limpiarCadena($_POST["ciudad_cliente"]):"";
+$direccion_cliente=isset($_POST["direccion_cliente"])? limpiarCadena($_POST["direccion_cliente"]):"";
+$cargo_cliente=isset($_POST["cargo_cliente"])? limpiarCadena($_POST["cargo_cliente"]):"";
+$email_cliente=isset($_POST["email_cliente"])? limpiarCadena($_POST["email_cliente"]):"";
+
+switch ($_GET["op"]){
+    case 'guardaryeditar':
+
+    if (empty($idcliente)){
+        $rspta=$cliente->insertar($cedula_cliente,$codigo_cliente,$nombre_cliente,$telefono_cliente,$ciudad_cliente,$direccion_cliente,$cargo_cliente,$email_cliente);
+        echo $rspta;
+    }
+    else {
+        $rspta=$cliente->editar($idcliente,$cedula_cliente,$codigo_cliente,$nombre_cliente,$telefono_cliente,$ciudad_cliente,$direccion_cliente,$cargo_cliente,$email_cliente);
+        echo $rspta;
+    }
+    break;
+    
+    case 'desactivar':
+		$rspta=$cliente->desactivar($idcliente);
+ 		echo $rspta;
+    break;
+    
+	case  'activar':
+		$rspta=$cliente->activar($idcliente);
+ 		echo $rspta;
+	break;
+
+	case 'mostrar':
+		$rspta=$cliente->mostrar($idcliente);
+ 		echo json_encode($rspta);
+    break;
+    
+    case 'listar':
+		$rspta=$cliente->listar();
+		 $data= Array();
+ 		while ($reg=$rspta->fetch_object()){
+ 			$data[]=array(
+ 				"0"=>($reg->estado)?'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="desactivar('.$reg->idcliente.')"><i class="fa fa-close"></i></button>':'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="activar('.$reg->idcliente.')"><i class="fa fa-check"></i></button>',"1"=>$reg->cedula_cliente,"2"=>$reg->codigo_cliente,"3"=>$reg->nombre_cliente,"4"=>$reg->telefono_cliente,"5"=>$reg->ciudad_cliente,"6"=>$reg->direccion_cliente,"7"=>$reg->cargo_cliente,"8"=>$reg->email_cliente,"9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
+ 				);
+ 		}
+ 		$results = array(
+ 			"sEcho"=>1, 
+ 			"iTotalRecords"=>count($data), 
+ 			"iTotalDisplayRecords"=>count($data), 
+ 			"aaData"=>$data);
+ 		echo json_encode($results);
+
+    break;
+    
+    case 'mostrarcliente':
+     $rspta=$cliente->select();
+     echo '<option value="" > -- SELECCIONE --- </option>';
+     while ($reg = $rspta->fetch_object())
+             {
+               echo '<option value"'.$reg->idcliente.'">'.$reg->cedula_cliente.'</option>';
+
+             }
+	break;
+
+}
+    
+?>
+    
