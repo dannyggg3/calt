@@ -1,7 +1,4 @@
-
-
 var tabla;
-
 function init() {
     console.log("entra al js");
     mostrarform(false);
@@ -34,7 +31,6 @@ function init() {
     $.post("../ajax/tipo_muestra.php?op=mostrartipo_muestra", function(r) {
         $("#tipo_muestra_idtipo_muestra").html(r);
         $('#tipo_muestra_idtipo_muestra').selectpicker('refresh');
-
     });
 }
 
@@ -181,5 +177,116 @@ function activar(idservicios) {
           } else {}
       });
 }
+
+function listarMetodo() {
+
+    console.log("listar aaa");
+        tabla = $('#metodoEnsayo').dataTable({
+            "aProcessing": true, 
+            "aServerSide": true,
+            dom: 'Bfrtip', 
+            buttons: [
+
+            ],
+            "ajax": {
+                url: '../ajax/metodo_ensayo.php?op=listarServicios',
+                type: "get",
+                dataType: "json",
+                error: function(e) {
+                    console.log(e.responseText);
+                }
+            },
+            "bDestroy": true,
+            "iDisplayLength": 50,
+            "order": [
+                    [0, "desc"]
+                ] 
+        }).DataTable();
+
+}
+var cont = 0;
+var vME = new Array();
+
+var bME=false;
+
+function agregarMetodoEnsayo(id, metodo) {
+    
+    if(vME.includes(id))
+    {
+        swal("INCORRECTO", "Ya se ingreso el método", "error");
+       
+    }else{
+        var fila = '<tr class="filas" id="fila' + cont + '">' +
+        '<td> <button type="button" class="btn btn-danger" onclick="eliminarMetodoEnsayo(' + cont + ')">X</button> </td>' +
+        '<td> <input type="hidden" name="idmetodo_ensayo[]" id="idmetodo_ensayo[]" value="' + id + '" >' + metodo + '</td>' +
+        '</tr>';
+        cont++;
+
+    $('#detallesMetodoEnsayo').append(fila);
+    vME.push(id); 
+    console.log(vME);
+    } 
+}
+
+function eliminarMetodoEnsayo(indice) {
+    $("#fila" + indice).remove();
+    vME[indice]=0;
+   
+}
+
+
+function listarRequi() {
+
+    console.log("listar aaa");
+        tabla = $('#metodoRequici').dataTable({
+            "aProcessing": true, 
+            "aServerSide": true,
+            dom: 'Bfrtip', 
+            buttons: [
+
+            ],
+            "ajax": {
+                url: '../ajax/norma_requisito.php?op=listarRequi',
+                type: "get",
+                dataType: "json",
+                error: function(e) {
+                    console.log(e.responseText);
+                }
+            },
+            "bDestroy": true,
+            "iDisplayLength": 50,
+            "order": [
+                    [0, "desc"]
+                ] 
+        }).DataTable();
+}
+
+var cont2 = 0;
+var vME2 = new Array();
+function agregarRequici(id, requi) {
+    
+    if(vME2.includes(id))
+    {
+        swal("INCORRECTO", "Ya se ingreso el método", "error");
+       
+    }else{
+        var fila = '<tr class="filas" id="fila2' + cont2 + '">' +
+        '<td> <button type="button" class="btn btn-danger" onclick="eliminarRequi(' + cont2 + ')">X</button> </td>' +
+        '<td> <input type="hidden" name="idnorma_requisito[]" id="idnorma_requisito[]" value="' + id + '" >' + requi + '</td>' +
+        '</tr>';
+        cont2++;
+
+    $('#detallesRequicitos').append(fila);
+    vME2.push(id); 
+    console.log(vME2);
+    } 
+}
+
+function eliminarRequi(indice) {
+    $("#fila2" + indice).remove();
+    vME2[indice]=0;
+   
+}
+
 init();
 

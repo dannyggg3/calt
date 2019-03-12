@@ -56,7 +56,7 @@ switch ($_GET["op"]){
     case 'mostrarlaboratorio':
      $rspta=$laboratorio->select();
 
-     echo '<option value="89" > -- SELECCIONE --- </option>';
+     echo '<option value="" > -- SELECCIONE --- </option>';
      while ($reg = $rspta->fetch_object())
 
              {

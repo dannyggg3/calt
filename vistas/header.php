@@ -73,6 +73,35 @@
 				</div>
 
 			</header>
+
+
+
+			<!--  -->
+			<div class="sidebar-user-info">
+
+<div class="sui-normal">
+	<a href="#" class="user-link">
+		<img src="../public/assets/images/thumb-1@2x.png" width="55" alt="" class="img-circle" />
+
+		<span>Welcome,</span>
+		<strong>Art Ramadani</strong>
+	</a>
+</div>
+
+<div class="sui-hover inline-links animate-in">
+	<a href="#">
+		<i class="entypo-pencil"></i>
+		Perfil
+	</a>
+	<a href="extra-lockscreen.html">
+		<i class="entypo-lock"></i>
+		Desconectar
+	</a>
+	<span class="close-sui-popup">&times;</span><!-- this is mandatory -->				
+</div>
+</div>
+
+			<!--  -->
 			
 									
 			<ul id="main-menu" class="main-menu">

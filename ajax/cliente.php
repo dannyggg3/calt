@@ -61,12 +61,7 @@ switch ($_GET["op"]){
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
 
-        //si el estado es 0 me muestra el boton para activar y si es 1 me muestra el boton para desactivar
-
-   
-        
-        
-
+        //si el estado es 0 me muestra el boton para activar y si es 1 me muestra el boton para desactivarssss
          "0"=>($reg->estado)?' <a onclick="mostrar('.$reg->idcliente.')" class="btn btn-info btn-sm btn-icon icon-left"><i class="entypo-pencil"></i>Editar</a>'
          .' <a onclick="desactivar('.$reg->idcliente.')" class="btn btn-danger btn-sm btn-icon icon-left"><i class="entypo-check"></i>Desactivar</a>'
          :'<a onclick="mostrar('.$reg->idcliente.')" class="btn btn-info btn-sm btn-icon icon-left"><i class="entypo-pencil"></i>Editar</a>'.

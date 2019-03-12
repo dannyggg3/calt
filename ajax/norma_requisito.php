@@ -52,6 +52,26 @@ switch ($_GET["op"]){
  		echo json_encode($results);
 
     break;
+
+    case 'listarRequi':
+		$rspta=$norma_requisito->listar();
+		 $data= Array();
+ 		while ($reg=$rspta->fetch_object()){
+ 			$data[]=array(
+         "0"=>'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="agregarRequici('.$reg->idnorma_requisito.',\''.$reg->norma.'\')"><i class="entypo-pencil"></i>Editar</a>',
+         "1"=>$reg->norma,
+         "2"=>$reg->descripcion_requisito);
+ 		}
+ 		$results = array(
+ 			"sEcho"=>1, 
+ 			"iTotalRecords"=>count($data), 
+ 			"iTotalDisplayRecords"=>count($data), 
+ 			"aaData"=>$data);
+ 		echo json_encode($results);
+
+    break;
+
+   
     
     case 'mostrarnorma_requisito':
      $rspta=$norma_requisito->select();

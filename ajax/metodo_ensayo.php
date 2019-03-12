@@ -41,7 +41,14 @@ switch ($_GET["op"]){
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
- 				"0"=>($reg->estado)?'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idmetodo_ensayo.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idmetodo_ensayo.')"><i class="entypo-check"></i>Desactivar</a>':'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idmetodo_ensayo.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idmetodo_ensayo.')"><i class="entypo-cancel"></i>Activar</a>',"1"=>$reg->metodo,"2"=>$reg->descripcion_ensayo,"3"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
+         "0"=>($reg->estado)?'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idmetodo_ensayo.')"><i class="entypo-pencil"></i>Editar</a>'.
+         ' <a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idmetodo_ensayo.')"><i class="entypo-check"></i>Desactivar</a>':
+         '<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idmetodo_ensayo.')"><i class="entypo-pencil"></i>Editar</a>'.
+         ' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idmetodo_ensayo.')"><i class="entypo-cancel"></i>Activar</a>',
+         "1"=>$reg->metodo,
+         "2"=>$reg->descripcion_ensayo,
+         "3"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>':
+         '<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
  				);
  		}
  		$results = array(
@@ -52,6 +59,26 @@ switch ($_GET["op"]){
  		echo json_encode($results);
 
     break;
+
+    case 'listarServicios':
+		$rspta=$metodo_ensayo->listar();
+		 $data= Array();
+ 		while ($reg=$rspta->fetch_object()){
+ 			$data[]=array(
+         "0"=>'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="agregarMetodoEnsayo('.$reg->idmetodo_ensayo.',\''.$reg->metodo.'\')"><i class="entypo-pencil"></i>Editar</a>',
+         "1"=>$reg->metodo,
+         "2"=>$reg->descripcion_ensayo
+ 				);
+ 		}
+ 		$results = array(
+ 			"sEcho"=>1, 
+ 			"iTotalRecords"=>count($data), 
+ 			"iTotalDisplayRecords"=>count($data), 
+ 			"aaData"=>$data);
+ 		echo json_encode($results);
+
+    break;
+
     
     case 'mostrarmetodo_ensayo':
      $rspta=$metodo_ensayo->select();

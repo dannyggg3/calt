@@ -18,11 +18,11 @@ switch ($_GET["op"]){
     case 'guardaryeditar':
 
     if (empty($idservicios)){
-        $rspta=$servicios->insertar($nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra);
+        $rspta=$servicios->insertar($nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra,$_POST["idmetodo_ensayo"],$_POST["idnorma_requisito"]);
         echo $rspta;
     }
     else {
-        $rspta=$servicios->editar($idservicios,$nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra);
+        $rspta=$servicios->editar($idservicios,$nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra,$_POST["idmetodo_ensayo"],$_POST["idnorma_requisito"]);
         echo $rspta;
     }
     break;
