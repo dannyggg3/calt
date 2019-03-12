@@ -6,7 +6,13 @@
     
 $servicios=new Servicios();
 
-$idservicios=isset($_POST["idservicios"])? limpiarCadena($_POST["idservicios"]):"";$nombre=isset($_POST["nombre"])? limpiarCadena($_POST["nombre"]):"";$laboratorio_idlaboratorio=isset($_POST["laboratorio_idlaboratorio"])? limpiarCadena($_POST["laboratorio_idlaboratorio"]):"";$unidad_idunidad=isset($_POST["unidad_idunidad"])? limpiarCadena($_POST["unidad_idunidad"]):"";$tiempo_entrega_idtiempo_entrega=isset($_POST["tiempo_entrega_idtiempo_entrega"])? limpiarCadena($_POST["tiempo_entrega_idtiempo_entrega"]):"";$precio_muestra_idprecio_muestra=isset($_POST["precio_muestra_idprecio_muestra"])? limpiarCadena($_POST["precio_muestra_idprecio_muestra"]):"";$tipo_muestra_idtipo_muestra=isset($_POST["tipo_muestra_idtipo_muestra"])? limpiarCadena($_POST["tipo_muestra_idtipo_muestra"]):"";
+$idservicios=isset($_POST["idservicios"])? limpiarCadena($_POST["idservicios"]):"";
+$nombre=isset($_POST["nombre"])? limpiarCadena($_POST["nombre"]):"";
+$laboratorio_idlaboratorio=isset($_POST["laboratorio_idlaboratorio"])? limpiarCadena($_POST["laboratorio_idlaboratorio"]):"";
+$unidad_idunidad=isset($_POST["unidad_idunidad"])? limpiarCadena($_POST["unidad_idunidad"]):"";
+$tiempo_entrega_idtiempo_entrega=isset($_POST["tiempo_entrega_idtiempo_entrega"])? limpiarCadena($_POST["tiempo_entrega_idtiempo_entrega"]):"";
+$precio_muestra_idprecio_muestra=isset($_POST["precio_muestra_idprecio_muestra"])? limpiarCadena($_POST["precio_muestra_idprecio_muestra"]):"";
+$tipo_muestra_idtipo_muestra=isset($_POST["tipo_muestra_idtipo_muestra"])? limpiarCadena($_POST["tipo_muestra_idtipo_muestra"]):"";
 
 switch ($_GET["op"]){
     case 'guardaryeditar':
@@ -58,7 +64,7 @@ switch ($_GET["op"]){
      echo '<option value="" > -- SELECCIONE --- </option>';
      while ($reg = $rspta->fetch_object())
              {
-               echo '<option value"'.$reg->idservicios.'">'.$reg->nombre.'</option>';
+               echo '<option value="'.$reg->idservicios.'">'.$reg->nombre.'</option>';
 
              }
 	break;

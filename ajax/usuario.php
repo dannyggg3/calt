@@ -84,7 +84,7 @@ switch ($_GET["op"]){
      echo '<option value="" > -- SELECCIONE --- </option>';
      while ($reg = $rspta->fetch_object())
              {
-               echo '<option value"'.$reg->idusuario.'">'.$reg->nombre_usuario.'</option>';
+               echo '<option value="'.$reg->idusuario.'">'.$reg->nombre_usuario.'</option>';
 
              }
 	break;

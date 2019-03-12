@@ -254,7 +254,7 @@ if($imagen==true)
      echo '."'".'<option value="" > -- SELECCIONE --- </option>'."'".';
      while ($reg = $rspta->fetch_object())
              {
-               echo '."'".'<option value"'."'.".'$reg->'.$idprincipal.'.'."'".'">'."'.".'$reg->'.$atributos[0].'.'."'".'</option>'."'".';
+               echo '."'".'<option value="'."'.".'$reg->'.$idprincipal.'.'."'".'">'."'.".'$reg->'.$atributos[0].'.'."'".'</option>'."'".';
 
              }
 	break;

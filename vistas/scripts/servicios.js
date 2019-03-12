@@ -11,7 +11,31 @@ function init() {
         guardaryeditar(e);
     });
 
-    $("#imagenmuestra").hide();
+     $.post("../ajax/laboratorio.php?op=mostrarlaboratorio", function(r) {
+        $("#laboratorio_idlaboratorio").html(r);
+        $('#laboratorio_idlaboratorio').selectpicker('refresh');
+    });
+
+    $.post("../ajax/unidad.php?op=mostrarunidad", function(r) {
+        $("#unidad_idunidad").html(r);
+        $('#unidad_idunidad').selectpicker('refresh');
+    });
+
+    $.post("../ajax/tiempo_entrega.php?op=mostrartiempo_entrega", function(r) {
+        $("#tiempo_entrega_idtiempo_entrega").html(r);
+        $('#tiempo_entrega_idtiempo_entrega').selectpicker('refresh');
+    });
+
+    $.post("../ajax/precio_muestra.php?op=mostrarprecio_muestra", function(r) {
+        $("#precio_muestra_idprecio_muestra").html(r);
+        $('#precio_muestra_idprecio_muestra').selectpicker('refresh');
+    });
+
+    $.post("../ajax/tipo_muestra.php?op=mostrartipo_muestra", function(r) {
+        $("#tipo_muestra_idtipo_muestra").html(r);
+        $('#tipo_muestra_idtipo_muestra').selectpicker('refresh');
+
+    });
 }
 
 function limpiar() {
@@ -67,6 +91,14 @@ function listar() {
 }
 
 function guardaryeditar(e) {
+
+    console.log($("#laboratorio_idlaboratorio").val());
+    console.log( $("#unidad_idunidad").val());
+    console.log( $("#tiempo_entrega_idtiempo_entrega").val());
+    console.log($("#precio_muestra_idprecio_muestra").val());
+    console.log( $("#tipo_muestra_idtipo_muestra").val());
+   
+
   e.preventDefault();
   $("#btnGuardar").prop("disabled", true);
   var formData = new FormData($("#formulario")[0]);

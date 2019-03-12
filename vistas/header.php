@@ -25,7 +25,7 @@
 
 	
 
-	<link rel="stylesheet" href="../public/assets/js/datatables/datatables.css">
+	<link rel="stylesheet" href="../public/assets/js/datatables/datatables.min.css">
 
 
 	<script src="../public/assets/js/jquery-1.11.3.min.js"></script>
@@ -143,28 +143,22 @@
 				</li>
 			
 				<li class="has-sub">
-					<a href="mailbox.html">
+					<a href="#">
 						<i class="entypo-mail"></i>
-						<span class="title">Mailbox</span>
+						<span class="title">Clientes</span>
 						<span class="badge badge-secondary">8</span>
 					</a>
 					<ul>
 						<li>
-							<a href="mailbox.html">
+							<a href="cliente.php">
 								<i class="entypo-inbox"></i>
-								<span class="title">Inbox</span>
+								<span class="title">Clientes</span>
 							</a>
 						</li>
 						<li>
-							<a href="mailbox-compose.html">
+							<a href="empresa.php">
 								<i class="entypo-pencil"></i>
-								<span class="title">Compose Message</span>
-							</a>
-						</li>
-						<li>
-							<a href="mailbox-message.html">
-								<i class="entypo-attach"></i>
-								<span class="title">View Message</span>
+								<span class="title">Empresas</span>
 							</a>
 						</li>
 					</ul>
