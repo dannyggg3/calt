@@ -52,7 +52,6 @@ function cancelarform() {
 
 function listar() {
   tabla = $("#tbllistado").dataTable({
-    responsive:true,
       "aProcessing": true, 
       "aServerSide": true, 
       dom: "Bfrtip", 

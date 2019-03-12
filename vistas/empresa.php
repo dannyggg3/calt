@@ -2,55 +2,82 @@
 <?php
 require "header.php";
 ?>
-<div class="box box-block bg-white" id="listadoregistros">
-<h5 class="m-b-1 primary">Empresas <button type="submit" class="btn btn-outline-primary btn-rounded m-r-0-5" id="btnagregar" onclick="mostrarform(true)">Nuevo<i class="ti-plus m-l-0-5"></i></button></h5>
-  <div class="table-responsive" >
-  <table id="tbllistado" class="table table-sm table-striped table-bordered dataTable" role="grid" aria-describedby="table-2_info">
-  <thead>
-  <th>Opciones</th><th>RUC</th><th>CODIGO</th><th>NOMBRE</th><th>CIUDAD</th><th>DIRECCION</th><th>TELEFONO</th><th>EMAIL</th><th>Estado</th>
-  </thead>
-  <tbody>                            
-  </tbody>
-  <tfoot>
-  <th>Opciones</th><th>RUC</th><th>CODIGO</th><th>NOMBRE</th><th>CIUDAD</th><th>DIRECCION</th><th>TELEFONO</th><th>EMAIL</th><th>Estado</th>
-  </tfoot>
-  </table>
-  </div>
-  </div>
-  <div class="box box-block bg-white" id="formularioregistros">
+   <div class="main-content" id="listadoregistros">
+       <!-- titulo del formulario -->
+   <h2 >EMPRESA <a id="btnagregar" onclick="mostrarform(true)" class="btn btn-primary"><i class="entypo-plus"></i>Agregar</a></h2>
+    <div class="table-responsive" >
+    <table id="tbllistado" class="table responsive">
+    <thead>
+    <th>Opciones</th><th>ruc_empresa</th><th>codigo_empresa</th><th>nombre_empresa</th><th>ciudad_empresa</th><th>direccion_empresa</th><th>telefono_empresa</th><th>email_empresa</th><th>Estado</th>
+      </thead>
+      <tbody>                            
+      </tbody>
+      <tfoot>
+      <th>Opciones</th><th>ruc_empresa</th><th>codigo_empresa</th><th>nombre_empresa</th><th>ciudad_empresa</th><th>direccion_empresa</th><th>telefono_empresa</th><th>email_empresa</th><th>Estado</th>
+      </tfoot>
+    </table>
+    </div>
+    </div>
+    <div class="main-content" id="formularioregistros">
 
-    <h5 class="m-b-1 primary">FORMULARIO EMPRESAS</h5>
+    <h2>FORMULARIO EMPRESA</h2>
 
-    <form name="formulario" id="formulario" method="POST">
-    <div class="form-group  col-lg-3 col-md-3 col-sm-3 col-xs-12">
+    <div class="col-md-12">
+      <div class="panel panel-primary">
+        <div class="panel-body">
+        <form class="form-horizontal form-groups-bordered" name="formulario" id="formulario" method="POST">
+        <div class="form-group">
     <input type="hidden" name="idempresa" id="idempresa">
   </div><div class="form-group">
-         <label for="ruc_empresa">RUC</label>
+         <label for="ruc_empresa" class="col-sm-3 control-label">RUC_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="ruc_empresa" name="ruc_empresa" required">
-       </div><div class="form-group">
-         <label for="codigo_empresa">CODIGO</label>
+         </div>
+        </div><div class="form-group">
+         <label for="codigo_empresa" class="col-sm-3 control-label">CODIGO_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="codigo_empresa" name="codigo_empresa" required">
-       </div><div class="form-group">
-         <label for="nombre_empresa">NOMBRE</label>
+         </div>
+        </div><div class="form-group">
+         <label for="nombre_empresa" class="col-sm-3 control-label">NOMBRE_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" required">
-       </div><div class="form-group">
-         <label for="ciudad_empresa">CIUDAD</label>
+         </div>
+        </div><div class="form-group">
+         <label for="ciudad_empresa" class="col-sm-3 control-label">CIUDAD_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="ciudad_empresa" name="ciudad_empresa" required">
-       </div><div class="form-group">
-         <label for="direccion_empresa">DIRECCION</label>
+         </div>
+        </div><div class="form-group">
+         <label for="direccion_empresa" class="col-sm-3 control-label">DIRECCION_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="direccion_empresa" name="direccion_empresa" required">
-       </div><div class="form-group">
-         <label for="telefono_empresa">TELEFONO</label>
+         </div>
+        </div><div class="form-group">
+         <label for="telefono_empresa" class="col-sm-3 control-label">TELEFONO_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="telefono_empresa" name="telefono_empresa" required">
-       </div><div class="form-group">
-         <label for="email_empresa">EMAIL</label>
+         </div>
+        </div><div class="form-group">
+         <label for="email_empresa" class="col-sm-3 control-label">EMAIL_EMPRESA</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="email_empresa" name="email_empresa" required">
-       </div>
-    <button class="btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
-    <button class="btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
-
-    </form>
+         </div>
+        </div>                
+         <div class="form-group">     
+           <div class="col-sm-2">
+           <button class="form-control btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
+           </div>
+           <div class="col-sm-2">
+           <button class="form-control btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
+           </div>
+         </div>         
+        </form>
+        </div>
+      </div>
     </div>
+    </div>
+
 
 <?php
 require "footer.php";

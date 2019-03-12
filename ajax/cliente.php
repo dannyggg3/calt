@@ -63,10 +63,14 @@ switch ($_GET["op"]){
 
         //si el estado es 0 me muestra el boton para activar y si es 1 me muestra el boton para desactivar
 
-         "0"=>($reg->estado)?'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'
-         .' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="desactivar('.$reg->idcliente.')"><i class="fa fa-close"></i></button>'
-         :'<button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="mostrar('.$reg->idcliente.')"><i class="ti-pencil-alt"></i></button>'.
-         ' <button class="btn btn-outline-primary btn-rounded btn-sm m-r-0-5" onclick="activar('.$reg->idcliente.')"><i class="fa fa-check"></i></button>',
+   
+        
+        
+
+         "0"=>($reg->estado)?' <a onclick="mostrar('.$reg->idcliente.')" class="btn btn-info btn-sm btn-icon icon-left"><i class="entypo-pencil"></i>Editar</a>'
+         .' <a onclick="desactivar('.$reg->idcliente.')" class="btn btn-danger btn-sm btn-icon icon-left"><i class="entypo-check"></i>Desactivar</a>'
+         :'<a onclick="mostrar('.$reg->idcliente.')" class="btn btn-info btn-sm btn-icon icon-left"><i class="entypo-pencil"></i>Editar</a>'.
+         ' <a onclick="activar('.$reg->idcliente.')" class="btn btn-green btn-sm btn-icon icon-left"><i class="entypo-cancel"></i>Activar</a>',
          "1"=>$reg->cedula_cliente,
          "2"=>$reg->codigo_cliente,
          "3"=>$reg->nombre_cliente,
@@ -75,7 +79,7 @@ switch ($_GET["op"]){
          "6"=>$reg->direccion_cliente,
          "7"=>$reg->cargo_cliente,
          "8"=>$reg->email_cliente,
-         "9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>'
+         "9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>'
          :'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
  				);
      }

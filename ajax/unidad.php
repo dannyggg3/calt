@@ -41,7 +41,7 @@ switch ($_GET["op"]){
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
- 				"0"=>($reg->estado)?'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('.$reg->idunidad.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="desactivar('.$reg->idunidad.')"><i class="fa fa-close"></i></button>':'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('.$reg->idunidad.')"><i class="ti-pencil-alt"></i></button>'.' <button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="activar('.$reg->idunidad.')"><i class="fa fa-check"></i></button>',"1"=>$reg->nombre_unidad,"2"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
+ 				"0"=>($reg->estado)?'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idunidad.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idunidad.')"><i class="entypo-check"></i>Desactivar</a>':'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idunidad.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idunidad.')"><i class="entypo-cancel"></i>Activar</a>',"1"=>$reg->nombre_unidad,"2"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
  				);
  		}
  		$results = array(

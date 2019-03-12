@@ -11,42 +11,11 @@ function init() {
         guardaryeditar(e);
     });
 
-    $.post("../ajax/laboratorio.php?op=mostrarlaboratorio", function(r) {
-        $("#laboratorio_idlaboratorio").html(r);
-        $('#laboratorio_idlaboratorio').selectpicker('refresh');
-    });
-    $.post("../ajax/unidad.php?op=mostrarunidad", function(r) {
-        $("#unidad_idunidad").html(r);
-        $('#unidad_idunidad').selectpicker('refresh');
-    });
-    $.post("../ajax/tiempo_entrega.php?op=mostrartiempo_entrega", function(r) {
-        $("#tiempo_entrega_idtiempo_entrega").html(r);
-        $('#tiempo_entrega_idtiempo_entrega').selectpicker('refresh');
-    });
-    $.post("../ajax/precio_muestra.php?op=mostrarprecio_muestra", function(r) {
-        $("#precio_muestra_idprecio_muestra").html(r);
-        $('#precio_muestra_idprecio_muestra').selectpicker('refresh');
-    });
-    $.post("../ajax/tipo_muestra.php?op=mostrartipo_muestra", function(r) {
-        $("#tipo_muestra_idtipo_muestra").html(r);
-        $('#tipo_muestra_idtipo_muestra').selectpicker('refresh');
-    });
-
     $("#imagenmuestra").hide();
 }
 
 function limpiar() {
-  $("#idservicios").val("");$("#nombre").val("");
-  $("#laboratorio_idlaboratorio").val("");
-  $('#laboratorio_idlaboratorio').selectpicker('refresh');
-  $("#unidad_idunidad").val("");
-  $('#unidad_idunidad').selectpicker('refresh');
-  $("#tiempo_entrega_idtiempo_entrega").val("");
-  $('#tiempo_entrega_idtiempo_entrega').selectpicker('refresh');
-  $("#precio_muestra_idprecio_muestra").val("");
-  $('#precio_muestra_idprecio_muestra').selectpicker('refresh');
-  $("#tipo_muestra_idtipo_muestra").val("");
-  $('#tipo_muestra_idtipo_muestra').selectpicker('refresh');
+  $("#idservicios").val("");$("#nombre").val("");$("#laboratorio_idlaboratorio").val("");$("#unidad_idunidad").val("");$("#tiempo_entrega_idtiempo_entrega").val("");$("#precio_muestra_idprecio_muestra").val("");$("#tipo_muestra_idtipo_muestra").val("");
 }
 
 function mostrarform(flag) {
@@ -126,19 +95,7 @@ function mostrar(idservicios) {
   $.post("../ajax/servicios.php?op=mostrar", { idservicios: idservicios }, function(data, status) {
       data = JSON.parse(data);
       mostrarform(true);
-    $("#idservicios").val(data.idservicios);
-     $('#idservicios').selectpicker('refresh');
-    $("#nombre").val(data.nombre);
-     $('#nombre').selectpicker('refresh');
-    $("#laboratorio_idlaboratorio").val(data.laboratorio_idlaboratorio);
-     $('#laboratorio_idlaboratorio').selectpicker('refresh');
-    $("#unidad_idunidad").val(data.unidad_idunidad);
-    $("#tiempo_entrega_idtiempo_entrega").val(data.tiempo_entrega_idtiempo_entrega);
-     $('#tiempo_entrega_idtiempo_entrega').selectpicker('refresh');
-    $("#precio_muestra_idprecio_muestra").val(data.precio_muestra_idprecio_muestra);
-     $('#precio_muestra_idprecio_muestra').selectpicker('refresh');
-    $("#tipo_muestra_idtipo_muestra").val(data.tipo_muestra_idtipo_muestra);
-     $('#tipo_muestra_idtipo_muestra').selectpicker('refresh');
+    $("#idservicios").val(data.idservicios);$("#nombre").val(data.nombre);$("#laboratorio_idlaboratorio").val(data.laboratorio_idlaboratorio);$("#unidad_idunidad").val(data.unidad_idunidad);$("#tiempo_entrega_idtiempo_entrega").val(data.tiempo_entrega_idtiempo_entrega);$("#precio_muestra_idprecio_muestra").val(data.precio_muestra_idprecio_muestra);$("#tipo_muestra_idtipo_muestra").val(data.tipo_muestra_idtipo_muestra);
   });
 }
 

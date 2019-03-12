@@ -5,8 +5,8 @@ $idprincipal=isset($_POST["idprincipal"])? limpiarCadena($_POST["idprincipal"]):
 
 
 switch ($_GET["op"]){
-
-    
+ 
+     
 
 case 'generar':
 
@@ -33,11 +33,12 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
 
     //variables listar
 
-    $variablesListar='"0"=>($reg->estado)?'."'".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
-    "' ".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-close"></i></button>'."':".
-    "'".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="ti-pencil-alt"></i></button>'."'.".
-    "' ".'<button class="btn btn-outline-primary btn-rounded m-r-0-5" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="fa fa-check"></i></button>'."',";
-                     
+    $variablesListar='"0"=>($reg->estado)?'."'".'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i>Editar</a>'."'.".
+    "' ".'<a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-check"></i>Desactivar</a>'."':".
+    "'".'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i>Editar</a>'."'.".
+    "' ".'<a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-cancel"></i>Activar</a>'."',";
+         
+
     //variables limpiar js
 
     $limpiarJS='$("#'.$idprincipal.'").val("");';
@@ -80,9 +81,12 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
       
       
         $inputs.='<div class="form-group">
+        <label for="'.$nombreAtributoImagen.'" class="col-sm-3 control-label">'.$nombreAtributoImagen.'</label>
+        <div class="col-sm-5">
         <input type="file" class="form-control" name="'.$nombreAtributoImagen.'" id="'.$nombreAtributoImagen.'">
         <input type="hidden" name="imagenactual" id="imagenactual">
         <img src="" width="150px" height="120px" id="imagenmuestra">
+        </div>
         </div>';
       }
        else{
@@ -93,18 +97,20 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
 
          //inputs
          $inputs.='<div class="form-group">
-         <label for="'.$atributos[$num_modelo].'">'.$atributos[$num_modelo].'</label>
+         <label for="'.$atributos[$num_modelo].'" class="col-sm-3 control-label">'.strtoupper($atributos[$num_modelo]).'</label>
+         <div class="col-sm-5">
          <input type="text" class="form-control" id="'.$atributos[$num_modelo].'" name="'.$atributos[$num_modelo].'" required">
-       </div>';
+         </div>
+        </div>';
        }
         //limpiar js
         $limpiarJS.='$("#'.$atributos[$num_modelo].'").val("");';
        $num_modelo=$num_modelo+1;
      }
 
-     $variablesListar.='"'.($num_modelo+1).'"=>($reg->estado)?'."'".'<span class="btn btn-sm btn-rounded btn-warning">Activado</span>'."':".
+     $variablesListar.='"'.($num_modelo+1).'"=>($reg->estado)?'."'".'<span class="btn btn-sm btn-rounded btn-green">Activado</span>'."':".
      "'".'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'."'";
-
+    
      $thead.='<th>Estado</th>';
 
      //
@@ -265,32 +271,45 @@ $vista='
 <?php
 require "header.php";
 ?>
-<div class="box box-block bg-white" id="listadoregistros">
-<h5 class="m-b-1 primary">'.$idtabla.' <button type="submit" class="btn btn-outline-primary btn-rounded m-r-0-5" id="btnagregar" onclick="mostrarform(true)">Nuevo<i class="ti-plus m-l-0-5"></i></button></h5>
-  <div class="table-responsive" >
-  <table id="tbllistado" class="table table-sm table-striped table-bordered dataTable" role="grid" aria-describedby="table-2_info">
-  <thead>
-  '.$thead.'
-  </thead>
-  <tbody>                            
-  </tbody>
-  <tfoot>
-  '.$thead.'
-  </tfoot>
-  </table>
-  </div>
-  </div>
-  <div class="box box-block bg-white" id="formularioregistros">
-
-    <h5 class="m-b-1 primary">FORMULARIO '.$idtabla.'</h5>
-
-    <form name="formulario" id="formulario" method="POST">
-    '.$inputs.'
-    <button class="btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
-    <button class="btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
-
-    </form>
+   <div class="main-content" id="listadoregistros">
+       <!-- titulo del formulario -->
+   <h2 >'.strtoupper($idtabla).' <a id="btnagregar" onclick="mostrarform(true)" class="btn btn-primary"><i class="entypo-plus"></i>Agregar</a></h2>
+    <div class="table-responsive" >
+    <table id="tbllistado" class="table responsive">
+    <thead>
+    '.$thead.'
+      </thead>
+      <tbody>                            
+      </tbody>
+      <tfoot>
+      '.$thead.'
+      </tfoot>
+    </table>
     </div>
+    </div>
+    <div class="main-content" id="formularioregistros">
+
+    <h2>FORMULARIO '.strtoupper($idtabla).'</h2>
+
+    <div class="col-md-12">
+      <div class="panel panel-primary">
+        <div class="panel-body">
+        <form class="form-horizontal form-groups-bordered" name="formulario" id="formulario" method="POST">
+        '.$inputs.'                
+         <div class="form-group">     
+           <div class="col-sm-2">
+           <button class="form-control btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
+           </div>
+           <div class="col-sm-2">
+           <button class="form-control btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
+           </div>
+         </div>         
+        </form>
+        </div>
+      </div>
+    </div>
+    </div>
+
 
 <?php
 require "footer.php";
