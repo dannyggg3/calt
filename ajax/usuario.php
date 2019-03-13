@@ -53,22 +53,22 @@ switch ($_GET["op"]){
 
 		if (empty($idusuario)){
 			$rspta=$usuario->insertar($nombre_usuario,$cedula_usuario,$direccion_usuario,$telefono_usuario,$celular_usuario,$email_usuario,$cargo_usuario,$login_usuario,$clavehash,$imagen,$_POST["permiso"]);
-			echo $rspta ? "Datos registrados" : "No se pudo registrar";
+			 echo $rspta ? "1" : "0";
 		}
 		else {
 			$rspta=$usuario->editar($idusuario,$nombre_usuario,$cedula_usuario,$direccion_usuario,$telefono_usuario,$celular_usuario,$email_usuario,$cargo_usuario,$login_usuario,$clavehash,$imagen,$_POST["permiso"]);
-			echo $rspta ? "Datos actualizados" : "No se pudo actualizar";
+			 echo $rspta ? "1" : "0";
 		}
 	break;
 
 	case 'desactivar':
 		$rspta=$usuario->desactivar($idusuario);
- 		echo $rspta ? "Datos Desactivados" : "No se puede desactivar";
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'activar':
 		$rspta=$usuario->activar($idusuario);
- 		echo $rspta ? "Datos activados" : "No se puede activar";
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

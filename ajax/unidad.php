@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idunidad)){
         $rspta=$unidad->insertar($nombre_unidad);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$unidad->editar($idunidad,$nombre_unidad);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$unidad->desactivar($idunidad);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$unidad->activar($idunidad);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

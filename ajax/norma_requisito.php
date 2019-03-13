@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idnorma_requisito)){
         $rspta=$norma_requisito->insertar($norma,$descripcion_requisito);
-        echo $rspta;
+        echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$norma_requisito->editar($idnorma_requisito,$norma,$descripcion_requisito);
-        echo $rspta;
+        echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$norma_requisito->desactivar($idnorma_requisito);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$norma_requisito->activar($idnorma_requisito);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

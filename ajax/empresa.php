@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idempresa)){
         $rspta=$empresa->insertar($ruc_empresa,$codigo_empresa,$nombre_empresa,$ciudad_empresa,$direccion_empresa,$telefono_empresa,$email_empresa);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$empresa->editar($idempresa,$ruc_empresa,$codigo_empresa,$nombre_empresa,$ciudad_empresa,$direccion_empresa,$telefono_empresa,$email_empresa);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$empresa->desactivar($idempresa);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$empresa->activar($idempresa);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

@@ -19,22 +19,22 @@ switch ($_GET["op"]){
 
     if (empty($idservicios)){
         $rspta=$servicios->insertar($nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra,$_POST["idmetodo_ensayo"],$_POST["idnorma_requisito"]);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$servicios->editar($idservicios,$nombre,$laboratorio_idlaboratorio,$unidad_idunidad,$tiempo_entrega_idtiempo_entrega,$precio_muestra_idprecio_muestra,$tipo_muestra_idtipo_muestra,$_POST["idmetodo_ensayo"],$_POST["idnorma_requisito"]);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$servicios->desactivar($idservicios);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$servicios->activar($idservicios);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
   break;
   
   

@@ -209,22 +209,22 @@ if($imagen==true)
     $ajax.='
     if (empty($'.$idprincipal.')){
         $rspta=$'.$idtabla.'->insertar('.rtrim($modelosVariable,',').');
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$'.$idtabla.'->editar($'.$idprincipal.','.rtrim($modelosVariable,',').');
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case '."'desactivar'".':
 		$rspta=$'.$idtabla.'->desactivar($'.$idprincipal.');
- 		echo $rspta;
+ 		 echo $rspta ? "1" : "0";
     break;
     
 	case  '."'activar'".':
 		$rspta=$'.$idtabla.'->activar($'.$idprincipal.');
- 		echo $rspta;
+ 		 echo $rspta ? "1" : "0";
 	break;
 
 	case '."'mostrar'".':
@@ -400,7 +400,7 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos) {
+          if (datos=="1") {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               tabla.ajax.reload();
@@ -433,7 +433,7 @@ function desactivar('.$idprincipal.') {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/'.$idtabla.'.php?op=desactivar", { '.$idprincipal.': '.$idprincipal.' }, function(e) {
-                  if (e) {
+                  if (e=="1") {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
@@ -459,7 +459,7 @@ function activar('.$idprincipal.') {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/'.$idtabla.'.php?op=activar", { '.$idprincipal.': '.$idprincipal.' }, function(e) {
-                  if (e) {
+                  if (e=="1") {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();

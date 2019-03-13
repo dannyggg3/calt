@@ -99,7 +99,7 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos) {
+          if (datos=="1") {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               tabla.ajax.reload();
@@ -132,7 +132,7 @@ function desactivar(idservicios) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/servicios.php?op=desactivar", { idservicios: idservicios }, function(e) {
-                  if (e) {
+                  if (e=="1") {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
@@ -158,7 +158,7 @@ function activar(idservicios) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/servicios.php?op=activar", { idservicios: idservicios }, function(e) {
-                  if (e) {
+                  if (e=="1") {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();

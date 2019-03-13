@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idprecio_muestra)){
         $rspta=$precio_muestra->insertar($precio);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$precio_muestra->editar($idprecio_muestra,$precio);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$precio_muestra->desactivar($idprecio_muestra);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$precio_muestra->activar($idprecio_muestra);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

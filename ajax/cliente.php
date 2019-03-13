@@ -32,22 +32,22 @@ switch ($_GET["op"]){
         $rspta=$cliente->insertar($cedula_cliente,$codigo_cliente,$nombre_cliente,$telefono_cliente,$ciudad_cliente,$direccion_cliente,$cargo_cliente,$email_cliente);
      
         //rspta= si se ejecuto la consulta va a ser igual a 1 y si ubo un erro 0
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$cliente->editar($idcliente,$cedula_cliente,$codigo_cliente,$nombre_cliente,$telefono_cliente,$ciudad_cliente,$direccion_cliente,$cargo_cliente,$email_cliente);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$cliente->desactivar($idcliente);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$cliente->activar($idcliente);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

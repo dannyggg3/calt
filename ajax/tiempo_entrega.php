@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idtiempo_entrega)){
         $rspta=$tiempo_entrega->insertar($tiempo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$tiempo_entrega->editar($idtiempo_entrega,$tiempo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$tiempo_entrega->desactivar($idtiempo_entrega);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$tiempo_entrega->activar($idtiempo_entrega);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

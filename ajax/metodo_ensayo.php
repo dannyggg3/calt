@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idmetodo_ensayo)){
         $rspta=$metodo_ensayo->insertar($metodo,$descripcion_ensayo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$metodo_ensayo->editar($idmetodo_ensayo,$metodo,$descripcion_ensayo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$metodo_ensayo->desactivar($idmetodo_ensayo);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$metodo_ensayo->activar($idmetodo_ensayo);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

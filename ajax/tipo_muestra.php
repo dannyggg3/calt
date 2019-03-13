@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idtipo_muestra)){
         $rspta=$tipo_muestra->insertar($tipo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$tipo_muestra->editar($idtipo_muestra,$tipo);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$tipo_muestra->desactivar($idtipo_muestra);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$tipo_muestra->activar($idtipo_muestra);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

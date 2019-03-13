@@ -13,22 +13,22 @@ switch ($_GET["op"]){
 
     if (empty($idlaboratorio)){
         $rspta=$laboratorio->insertar($nombre_laboratorio,$codigo_laboratorio);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     else {
         $rspta=$laboratorio->editar($idlaboratorio,$nombre_laboratorio,$codigo_laboratorio);
-        echo $rspta;
+         echo $rspta ? "1" : "0";
     }
     break;
     
     case 'desactivar':
 		$rspta=$laboratorio->desactivar($idlaboratorio);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
     break;
     
 	case  'activar':
 		$rspta=$laboratorio->activar($idlaboratorio);
- 		echo $rspta;
+ 		echo $rspta ? "1" : "0";
 	break;
 
 	case 'mostrar':

@@ -1,4 +1,3 @@
-
 <?php
 ob_start();
 session_start();
@@ -38,8 +37,8 @@ if($_SESSION['Servicios']==1)
         <div class="panel-body">
         <form class="form-horizontal form-groups-bordered" name="formulario" id="formulario" method="POST">
         <div class="form-group">
-    <input type="hidden" name="idlaboratorio" id="idlaboratorio">
-  </div><div class="form-group">
+         <input type="hidden" name="idlaboratorio" id="idlaboratorio">
+        </div><div class="form-group">
          <label for="nombre_laboratorio" class="col-sm-3 control-label">NOMBRE_LABORATORIO</label>
          <div class="col-sm-5">
          <input type="text" class="form-control" id="nombre_laboratorio" name="nombre_laboratorio" required">
