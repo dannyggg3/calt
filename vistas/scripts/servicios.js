@@ -99,15 +99,16 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos==1) {
-              swal("GUARDADO", "Sus datos han sido guardado", "success");
-              mostrarform(false);
-              tabla.ajax.reload();
-          } else {
-              swal("ERROR", "Revise los datos", "error");
-              mostrarform(false);
-              tabla.ajax.reload();
-          }
+        setTimeout(function(){   if (datos==1) {
+            swal("GUARDADO", "Sus datos han sido guardado", "success");
+            mostrarform(false);
+           listar();
+        } else {
+            swal("ERROR", "Revise los datos", "error");
+            mostrarform(false);
+            listar();
+        }}, 1000);
+       
       }
   });
   limpiar();

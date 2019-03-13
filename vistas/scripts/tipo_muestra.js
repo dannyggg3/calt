@@ -80,11 +80,11 @@ function guardaryeditar(e) {
           if (datos==1) {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
-              tabla.ajax.reload();
+              listar();
           } else {
               swal("ERROR", "Revise los datos", "error");
               mostrarform(false);
-              tabla.ajax.reload();
+              listar();
           }
       }
   });
