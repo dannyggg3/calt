@@ -41,7 +41,7 @@ if($_SESSION['Servicios']==1)
   </div><div class="form-group">
          <label for="tipo" class="col-sm-3 control-label">TIPO</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="tipo" name="tipo" required">
+         <input type="text" class="form-control" id="tipo" name="tipo" required>
          </div>
         </div>                
          <div class="form-group">     

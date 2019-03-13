@@ -99,7 +99,7 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
          $inputs.='<div class="form-group">
          <label for="'.$atributos[$num_modelo].'" class="col-sm-3 control-label">'.strtoupper($atributos[$num_modelo]).'</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="'.$atributos[$num_modelo].'" name="'.$atributos[$num_modelo].'" required">
+         <input type="text" class="form-control" id="'.$atributos[$num_modelo].'" name="'.$atributos[$num_modelo].'" required>
          </div>
         </div>';
        }
@@ -407,7 +407,7 @@ function guardaryeditar(e) {
           } else {
               swal("ERROR", "Revise los datos", "error");
               mostrarform(false);
-              listar();
+             // listar();
           }
       }
   });

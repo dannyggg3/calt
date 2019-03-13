@@ -59,38 +59,38 @@ if($_SESSION['Servicios']==1)
   </div><div class="form-group">
          <label  class="col-sm-3 control-label">NOMBRE</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="nombre" name="nombre" required">
+         <input type="text" class="form-control" id="nombre" name="nombre" required>
          </div>
         </div><div class="form-group">
          <label  class="col-sm-3 control-label">LABORATORIO</label>
          <div class="col-sm-5">
          <!-- <input type="text" class="form-control" id="laboratorio_idlaboratorio" name="laboratorio_idlaboratorio" required"> -->
-        <select name="laboratorio_idlaboratorio" id="laboratorio_idlaboratorio" class="form-control selectpicker" data-live-search="true"></select>
+        <select name="laboratorio_idlaboratorio" id="laboratorio_idlaboratorio" class="form-control selectpicker" data-live-search="true" required></select>
         </div>
         </div><div class="form-group">
          <label  class="col-sm-3 control-label">UNIDAD</label>
          <div class="col-sm-5">
          <!-- <input type="text" class="form-control" id="unidad_idunidad" name="unidad_idunidad" required"> -->
-        <select name="unidad_idunidad" id="unidad_idunidad" class="form-control selectpicker" data-live-search="true"></select>
+        <select name="unidad_idunidad" id="unidad_idunidad" class="form-control selectpicker" data-live-search="true" required></select>
          </div>
         </div><div class="form-group">
          <label  class="col-sm-3 control-label">TIEMPO_ENTREGA</label>
          <div class="col-sm-5">
          <!-- <input type="text" class="form-control" id="tiempo_entrega_idtiempo_entrega" name="tiempo_entrega_idtiempo_entrega" required"> -->
-         <select name="tiempo_entrega_idtiempo_entrega" id="tiempo_entrega_idtiempo_entrega" class="form-control selectpicker" data-live-search="true"></select>
+         <select name="tiempo_entrega_idtiempo_entrega" id="tiempo_entrega_idtiempo_entrega" class="form-control selectpicker" data-live-search="true" required></select>
         </div>
         </div><div class="form-group">
          <label class="col-sm-3 control-label">PRECIO_MUESTRA</label>
          <div class="col-sm-5">
          <!-- <input type="text" class="form-control" id="precio_muestra_idprecio_muestra" name="precio_muestra_idprecio_muestra" required"> -->
-         <select name="precio_muestra_idprecio_muestra" id="precio_muestra_idprecio_muestra" class="form-control selectpicker" data-live-search="true"></select>
+         <select name="precio_muestra_idprecio_muestra" id="precio_muestra_idprecio_muestra" class="form-control selectpicker" data-live-search="true" required></select>
        
         </div>
         </div><div class="form-group">
          <label class="col-sm-3 control-label">TIPO_MUESTRA</label>
          <div class="col-sm-5">
          <!-- <input type="text" class="form-control" id="tipo_muestra_idtipo_muestra" name="tipo_muestra_idtipo_muestra" required"> -->
-         <select name="tipo_muestra_idtipo_muestra" id="tipo_muestra_idtipo_muestra" class="form-control selectpicker" data-live-search="true"></select>
+         <select name="tipo_muestra_idtipo_muestra" id="tipo_muestra_idtipo_muestra" class="form-control selectpicker" data-live-search="true" required></select>
         </div>
         </div>      
 

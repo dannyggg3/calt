@@ -205,7 +205,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="tables-datatable.html">
+							<a href="solicitud.php">
 								<span class="title">Solicitudes Clientes</span>
 							</a>
 						</li>

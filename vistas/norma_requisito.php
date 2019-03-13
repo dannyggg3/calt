@@ -42,12 +42,12 @@ if($_SESSION['Servicios']==1)
   </div><div class="form-group">
          <label for="norma" class="col-sm-3 control-label">NORMA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="norma" name="norma" required">
+         <input type="text" class="form-control" id="norma" name="norma" required>
          </div>
         </div><div class="form-group">
          <label for="descripcion_requisito" class="col-sm-3 control-label">DESCRIPCION_REQUISITO</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="descripcion_requisito" name="descripcion_requisito" required">
+         <input type="text" class="form-control" id="descripcion_requisito" name="descripcion_requisito" required>
          </div>
         </div>                
          <div class="form-group">     

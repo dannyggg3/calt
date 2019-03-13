@@ -42,37 +42,37 @@ if($_SESSION['Clientes']==1)
   </div><div class="form-group">
          <label for="ruc_empresa" class="col-sm-3 control-label">RUC_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="ruc_empresa" name="ruc_empresa" required">
+         <input type="text" class="form-control" id="ruc_empresa" name="ruc_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="codigo_empresa" class="col-sm-3 control-label">CODIGO_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="codigo_empresa" name="codigo_empresa" required">
+         <input type="text" class="form-control" id="codigo_empresa" name="codigo_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="nombre_empresa" class="col-sm-3 control-label">NOMBRE_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" required">
+         <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="ciudad_empresa" class="col-sm-3 control-label">CIUDAD_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="ciudad_empresa" name="ciudad_empresa" required">
+         <input type="text" class="form-control" id="ciudad_empresa" name="ciudad_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="direccion_empresa" class="col-sm-3 control-label">DIRECCION_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="direccion_empresa" name="direccion_empresa" required">
+         <input type="text" class="form-control" id="direccion_empresa" name="direccion_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="telefono_empresa" class="col-sm-3 control-label">TELEFONO_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="telefono_empresa" name="telefono_empresa" required">
+         <input type="text" class="form-control" id="telefono_empresa" name="telefono_empresa" required>
          </div>
         </div><div class="form-group">
          <label for="email_empresa" class="col-sm-3 control-label">EMAIL_EMPRESA</label>
          <div class="col-sm-5">
-         <input type="text" class="form-control" id="email_empresa" name="email_empresa" required">
+         <input type="text" class="form-control" id="email_empresa" name="email_empresa" required>
          </div>
         </div>                
          <div class="form-group">     
