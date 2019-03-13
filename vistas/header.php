@@ -81,19 +81,19 @@
 
 <div class="sui-normal">
 	<a href="#" class="user-link">
-		<img src="../public/assets/images/thumb-1@2x.png" width="55" alt="" class="img-circle" />
-
-		<span>Welcome,</span>
-		<strong>Art Ramadani</strong>
+		<img src="../files/usuarios/<?php echo $_SESSION['imagen']; ?>" width="75" alt="" class="img-circle" />
+		<span>Bienvenido</span>
+		<span><?php echo $_SESSION['login']; ?></span>
+		<span><?php echo $_SESSION['nombre']; ?></span>
 	</a>
 </div>
 
 <div class="sui-hover inline-links animate-in">
-	<a href="#">
+	<a href="usuario.php">
 		<i class="entypo-pencil"></i>
 		Perfil
 	</a>
-	<a href="extra-lockscreen.html">
+	<a href="../ajax/usuario.php?op=salir">
 		<i class="entypo-lock"></i>
 		Desconectar
 	</a>
@@ -115,7 +115,7 @@
 				</li>
 				
 				<li class="has-sub">
-					<a href="index.html">
+					<a href="#">
 						<i class="entypo-gauge"></i>
 						<span class="title">Servicios</span>
 					</a>
@@ -175,7 +175,7 @@
 					<a href="#">
 						<i class="entypo-mail"></i>
 						<span class="title">Clientes</span>
-						<span class="badge badge-secondary">8</span>
+						<!-- <span class="badge badge-secondary">8</span> -->
 					</a>
 					<ul>
 						<li>
@@ -194,30 +194,40 @@
 				</li>
 				
 				<li class="has-sub">
-					<a href="tables-main.html">
+					<a href="#">
 						<i class="entypo-window"></i>
-						<span class="title">Tables</span>
+						<span class="title">Solicitudes</span>
 					</a>
 					<ul>
 						<li>
-							<a href="tables-main.html">
-								<span class="title">Basic Tables</span>
+							<a href="#">
+								<span class="title">Solicitudes Empresa</span>
 							</a>
 						</li>
 						<li>
 							<a href="tables-datatable.html">
-								<span class="title">Data Tables</span>
+								<span class="title">Solicitudes Clientes</span>
 							</a>
 						</li>
 					</ul>
 				</li>
-				
-				<li>
-					<a href="charts.html">
-						<i class="entypo-chart-bar"></i>
-						<span class="title">Charts</span>
+
+				<li class="has-sub">
+					<a href="#">
+						<i class="entypo-window"></i>
+						<span class="title">Configuración</span>
 					</a>
+					<ul>
+						<li>
+							<a href="usuario.php">
+								<span class="title">Usuarios</span>
+							</a>
+						</li>
+						
+					</ul>
 				</li>
+				
+				
 
 			</ul>
 			

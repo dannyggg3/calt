@@ -1,5 +1,4 @@
 
-
 var tabla;
 
 function init() {
@@ -12,10 +11,29 @@ function init() {
     });
 
     $("#imagenmuestra").hide();
+
+    //MOSTRAMOS LOS PERMISOS
+    $.post("../ajax/usuario.php?op=permisos&id=", function(r) {
+        $("#permisos").html(r);
+    });
 }
 
 function limpiar() {
-  $("#idusuario").val("");$("#nombre_usuario").val("");$("#cedula_usuario").val("");$("#telefono_usuario").val("");$("#ciudad_usuario").val("");$("#direccion_usuario").val("");$("#email_usuario").val("");$("#tipo_usuario").val("");$("#clave_usuario").val("");$("#imagenactual").val("");$("#imagenmuestra").attr("src", "");$("#imagenmuestra").hide();$("#imagen").val("");
+  $("#idusuario").val("");
+  $("#nombre_usuario").val("");
+  $("#cedula_usuario").val("");
+  $("#telefono_usuario").val("");
+  $("#celular_usuario").val("");
+  $("#direccion_usuario").val("");
+  $("#email_usuario").val("");
+  $("#cargo_usuario").val("");
+  $('#cargo_usuario').selectpicker('refresh');
+  $("#login_usuario").val("");
+  $("#clave_usuario").val("");
+  $("#imagenactual").val("");
+  $("#imagenmuestra").attr("src", "");
+  $("#imagenmuestra").hide();
+  $("#imagen").val("");
 }
 
 function mostrarform(flag) {
@@ -92,11 +110,41 @@ function guardaryeditar(e) {
 }
 
 function mostrar(idusuario) {
-  $.post("../ajax/usuario.php?op=mostrar", { idusuario: idusuario }, function(data, status) {
-      data = JSON.parse(data);
-      mostrarform(true);
-    $("#idusuario").val(data.idusuario);$("#nombre_usuario").val(data.nombre_usuario);$("#cedula_usuario").val(data.cedula_usuario);$("#telefono_usuario").val(data.telefono_usuario);$("#ciudad_usuario").val(data.ciudad_usuario);$("#direccion_usuario").val(data.direccion_usuario);$("#email_usuario").val(data.email_usuario);$("#tipo_usuario").val(data.tipo_usuario);$("#clave_usuario").val(data.clave_usuario);$("#imagenmuestra").show();$("#imagenmuestra").attr("src", "../files/usuario/" + data.imagen);$("#imagenactual").val(data.imagen);
-  });
+
+    $.post("../ajax/usuario.php?op=clave", function(data, status) {
+        mostrarform(true);
+        data = JSON.parse(data);
+        $("#clave_usuario").val(data.clave);
+    });
+
+
+    $.post("../ajax/usuario.php?op=mostrar", { idusuario: idusuario }, function(data, status) {
+        data = JSON.parse(data);
+
+        $("#idusuario").val(data.idusuario);
+        $("#nombre_usuario").val(data.nombre_usuario);
+        $("#cedula_usuario	").val(data.cedula_usuario);
+        $("#direccion_usuario").val(data.direccion_usuario);
+
+        $("#telefono_usuario").val(data.telefono_usuario);
+        $("#celular_usuario").val(data.celular_usuario);
+
+        $("#email_usuario").val(data.email_usuario);
+        $("#cargo_usuario").val(data.cargo_usuario);
+        $('#cargo_usuario').selectpicker('refresh');
+
+
+        $("#login_usuario").val(data.login_usuario);
+        //$("#clave_usuario").val(a);
+
+        $("#imagenmuestra").show();
+        $("#imagenmuestra").attr("src", "../files/usuarios/" + data.imagen_usuario);
+        $("#imagenactual").val(data.imagen_usuario);
+
+    });
+    $.post("../ajax/usuario.php?op=permisos&id=" + idusuario, function(r) {
+        $("#permisos").html(r);
+    });
 }
 
 function desactivar(idusuario) {

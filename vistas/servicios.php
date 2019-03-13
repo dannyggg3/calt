@@ -1,6 +1,16 @@
-
 <?php
-require "header.php";
+ob_start();
+session_start();
+if(!isset($_SESSION['nombre']))
+{
+  header("Location:login.html");
+}
+else
+{
+   
+require 'header.php';
+if($_SESSION['Servicios']==1)
+{
 ?>
    <div class="main-content" id="listadoregistros">
        <!-- titulo del formulario -->
@@ -8,12 +18,30 @@ require "header.php";
     <div class="table-responsive" >
     <table id="tbllistado" class="table responsive">
     <thead>
-    <th>Opciones</th><th>nombre</th><th>laboratorio</th><th>unidad</th><th>tiempo_entrega</th><th>precio_muestra</th><th>tipo_muestra</th><th>Estado</th>
+    <th>Opciones</th>
+    <th>nombre</th
+    ><th>laboratorio</th>
+    <th>unidad</th>
+    <th>tiempo_entrega</th
+    ><th>precio_muestra</th>
+    <th>tipo_muestra</th>
+    <th>Metodos</th>
+    <th>Requisitos</th>
+    <th>Estado</th>
       </thead>
       <tbody>                            
       </tbody>
       <tfoot>
-      <th>Opciones</th><th>nombre</th><th>laboratorio</th><th>unidad</th><th>tiempo_entrega</th><th>precio_muestra</th><th>tipo_muestra</th><th>Estado</th>
+      <th>Opciones</th>
+    <th>nombre</th
+    ><th>laboratorio</th>
+    <th>unidad</th>
+    <th>tiempo_entrega</th
+    ><th>precio_muestra</th>
+    <th>tipo_muestra</th>
+    <th>Metodos</th>
+    <th>Requisitos</th>
+    <th>Estado</th>
       </tfoot>
     </table>
     </div>
@@ -167,12 +195,19 @@ require "header.php";
       </div>
     </div>
     </div>
-
-
-
-
 <?php
-require "footer.php";
+}
+else
+{
+  require 'noacceso.php';
+}
+require 'footer.php';
 ?>
 <script type="text/javascript" src="scripts/servicios.js"></script>
+<?php
+}
+
+ob_end_flush();
+
+ ?>
 

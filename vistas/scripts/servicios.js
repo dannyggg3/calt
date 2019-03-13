@@ -88,12 +88,6 @@ function listar() {
 
 function guardaryeditar(e) {
 
-    console.log($("#laboratorio_idlaboratorio").val());
-    console.log( $("#unidad_idunidad").val());
-    console.log( $("#tiempo_entrega_idtiempo_entrega").val());
-    console.log($("#precio_muestra_idprecio_muestra").val());
-    console.log( $("#tipo_muestra_idtipo_muestra").val());
-   
 
   e.preventDefault();
   $("#btnGuardar").prop("disabled", true);

@@ -61,8 +61,54 @@
         }
 
         public function listar(){
-        $sql="SELECT * FROM servicios";
+        $sql="SELECT 
+        `servicios`.`nombre`,
+        `laboratorio`.`nombre_laboratorio`,
+        `unidad`.`nombre_unidad`,
+        `tiempo_entrega`.`tiempo`,
+        `precio_muestra`.`precio`,
+        `tipo_muestra`.`tipo`,
+        `servicios`.`idservicios`,
+        `servicios`.`estado`
+      FROM
+        `servicios`
+        INNER JOIN `laboratorio` ON (`servicios`.`laboratorio_idlaboratorio` = `laboratorio`.`idlaboratorio`)
+        INNER JOIN `precio_muestra` ON (`servicios`.`precio_muestra_idprecio_muestra` = `precio_muestra`.`idprecio_muestra`)
+        INNER JOIN `tiempo_entrega` ON (`servicios`.`tiempo_entrega_idtiempo_entrega` = `tiempo_entrega`.`idtiempo_entrega`)
+        INNER JOIN `tipo_muestra` ON (`servicios`.`tipo_muestra_idtipo_muestra` = `tipo_muestra`.`idtipo_muestra`)
+        INNER JOIN `unidad` ON (`servicios`.`unidad_idunidad` = `unidad`.`idunidad`)
+      ";
         return ejecutarConsulta($sql);
+        }
+
+        public function listarMetodos($idservicios)
+        {
+          $sql="SELECT 
+          `servicios`.`nombre`,
+          `servicios`.`idservicios`,
+          `metodo_ensayo`.`metodo`,
+          `metodo_ensayo`.`descripcion_ensayo`
+        FROM
+          `servicios_metodo_ensayo`
+          INNER JOIN `servicios` ON (`servicios_metodo_ensayo`.`servicios_idservicios` = `servicios`.`idservicios`)
+          INNER JOIN `metodo_ensayo` ON (`servicios_metodo_ensayo`.`metodo_ensayo_idmetodo_ensayo` = `metodo_ensayo`.`idmetodo_ensayo`)
+        WHERE servicios.idservicios='$idservicios'";
+         return ejecutarConsulta($sql);
+        }
+
+        public function listarRequici($idservicios)
+        {
+          $sql="SELECT 
+          `servicios`.`nombre`,
+          `servicios`.`idservicios`,
+          `norma_requisito`.`norma`,
+          `norma_requisito`.`descripcion_requisito`
+        FROM
+          `servicios_norma_requisito`
+          INNER JOIN `norma_requisito` ON (`servicios_norma_requisito`.`norma_requisito_idnorma_requisito` = `norma_requisito`.`idnorma_requisito`)
+          INNER JOIN `servicios` ON (`servicios_norma_requisito`.`servicios_idservicios` = `servicios`.`idservicios`)
+          WHERE servicios.idservicios='$idservicios'";
+          return ejecutarConsulta($sql);
         }
 
         public function select(){

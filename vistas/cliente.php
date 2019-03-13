@@ -1,6 +1,17 @@
    
 <?php
+ob_start();
+session_start();
+if(!isset($_SESSION['nombre']))
+{
+  header("Location:login.html");
+}
+else
+{
+
 require 'header.php';
+if($_SESSION['Clientes']==1)
+{
 ?>
    <div class="main-content" id="listadoregistros">
        <!-- titulo del formulario -->
@@ -140,10 +151,18 @@ require 'header.php';
       </div>
     </div>
     </div>
-
-
-
 <?php
+}
+else
+{
+  require 'noacceso.php';
+}
 require 'footer.php';
 ?>
 <script type="text/javascript" src="scripts/cliente.js"></script>
+<?php
+}
+
+ob_end_flush();
+
+ ?>

@@ -35,8 +35,9 @@ switch ($_GET["op"]){
 	case  'activar':
 		$rspta=$servicios->activar($idservicios);
  		echo $rspta;
-	break;
-
+  break;
+  
+  
 	case 'mostrar':
 		$rspta=$servicios->mostrar($idservicios);
  		echo json_encode($rspta);
@@ -46,8 +47,37 @@ switch ($_GET["op"]){
 		$rspta=$servicios->listar();
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
+
+      $respMetodo=$servicios->listarMetodos($reg->idservicios);
+      $metodo="";
+      while ($regMetodo=$respMetodo->fetch_object()){
+        $metodo.=$regMetodo->metodo." : ".$regMetodo->descripcion_ensayo."; ";
+      }
+
+      $respRequeri=$servicios->listarRequici($reg->idservicios);
+      $requicitos="";
+
+      while ($regRequeri=$respRequeri->fetch_object()){
+        $requicitos.=$regRequeri->norma." : ".$regRequeri->descripcion_requisito."; ";
+      }
+
+      // "0"=>($reg->estado)?'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idservicios.')"><i class="entypo-pencil"></i>Editar</a>'.
+      // ' <a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idservicios.')"><i class="entypo-check"></i>Desactivar</a>':
+      // '<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idservicios.')"><i class="entypo-pencil"></i>Editar</a>'.
+      // ' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idservicios.')"><i class="entypo-cancel"></i>Activar</a>',
+      
  			$data[]=array(
- 				"0"=>($reg->estado)?'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idservicios.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idservicios.')"><i class="entypo-check"></i>Desactivar</a>':'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('.$reg->idservicios.')"><i class="entypo-pencil"></i>Editar</a>'.' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idservicios.')"><i class="entypo-cancel"></i>Activar</a>',"1"=>$reg->nombre,"2"=>$reg->laboratorio_idlaboratorio,"3"=>$reg->unidad_idunidad,"4"=>$reg->tiempo_entrega_idtiempo_entrega,"5"=>$reg->precio_muestra_idprecio_muestra,"6"=>$reg->tipo_muestra_idtipo_muestra,"7"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
+         "0"=>($reg->estado)?'<a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('.$reg->idservicios.')"><i class="entypo-check"></i>Desactivar</a>':
+         ' <a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('.$reg->idservicios.')"><i class="entypo-cancel"></i>Activar</a>',
+         "1"=>$reg->nombre,
+         "2"=>$reg->nombre_laboratorio,
+         "3"=>$reg->nombre_unidad,
+         "4"=>$reg->tiempo,
+         "5"=>$reg->precio,
+         "6"=>$reg->tipo,
+         "7"=>$metodo,
+         "8"=>$requicitos,
+         "9"=>($reg->estado)?'<span class="btn btn-sm btn-rounded btn-green">Activado</span>':'<span class="btn btn-sm btn-rounded btn-danger">Desactivado</span>'
  				);
  		}
  		$results = array(
