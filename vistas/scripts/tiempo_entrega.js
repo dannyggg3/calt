@@ -77,7 +77,7 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos=="1") {
+          if (datos==1) {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               tabla.ajax.reload();
@@ -110,7 +110,7 @@ function desactivar(idtiempo_entrega) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/tiempo_entrega.php?op=desactivar", { idtiempo_entrega: idtiempo_entrega }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
@@ -136,7 +136,7 @@ function activar(idtiempo_entrega) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/tiempo_entrega.php?op=activar", { idtiempo_entrega: idtiempo_entrega }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();

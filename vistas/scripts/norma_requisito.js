@@ -77,8 +77,8 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          console.log(datos);
-          if (datos=="1") {
+          console.log(datos.trim());
+          if (datos==1) {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               tabla.ajax.reload();
@@ -111,7 +111,7 @@ function desactivar(idnorma_requisito) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/norma_requisito.php?op=desactivar", { idnorma_requisito: idnorma_requisito }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
@@ -137,7 +137,7 @@ function activar(idnorma_requisito) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/norma_requisito.php?op=activar", { idnorma_requisito: idnorma_requisito }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();

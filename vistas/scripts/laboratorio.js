@@ -77,7 +77,7 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos=="1") {
+          if (datos==1) {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               tabla.ajax.reload();
@@ -110,7 +110,7 @@ function desactivar(idlaboratorio) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/laboratorio.php?op=desactivar", { idlaboratorio: idlaboratorio }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Desactivado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
@@ -136,7 +136,7 @@ function activar(idlaboratorio) {
       .then((willDelete) => {
           if (willDelete) {
               $.post("../ajax/laboratorio.php?op=activar", { idlaboratorio: idlaboratorio }, function(e) {
-                  if (e=="1") {
+                  if (e==1) {
                       swal("Activado", "Sus datos han sido Desactivados", "success");
                       mostrarform(false);
                       tabla.ajax.reload();
