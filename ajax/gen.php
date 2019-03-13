@@ -33,10 +33,10 @@ $miModelo = fopen("../modelos/".ucwords($idtabla).".php", "w") or die("No se pue
 
     //variables listar
 
-    $variablesListar='"0"=>($reg->estado)?'."'".'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i>Editar</a>'."'.".
-    "' ".'<a class="btn btn-danger btn-sm btn-icon icon-left" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-check"></i>Desactivar</a>'."':".
-    "'".'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i>Editar</a>'."'.".
-    "' ".'<a class="btn btn-green btn-sm btn-icon icon-left" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-cancel"></i>Activar</a>'."',";
+    $variablesListar='"0"=>($reg->estado)?'."'".'<a class="btn btn-info btn-sm" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i></a>'."'.".
+    "' ".'<a class="btn btn-danger btn-sm" onclick="desactivar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-cancel"></i></a>'."':".
+    "'".'<a class="btn btn-info btn-sm" onclick="mostrar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-pencil"></i></a>'."'.".
+    "' ".'<a class="btn btn-green btn-sm" onclick="activar('."'.".'$reg->'.$idprincipal.".'".')"><i class="entypo-check"></i></a>'."',";
          
 
     //variables limpiar js

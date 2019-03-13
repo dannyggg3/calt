@@ -65,7 +65,7 @@ switch ($_GET["op"]){
 		 $data= Array();
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
-         "0"=>'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="agregarMetodoEnsayo('.$reg->idmetodo_ensayo.',\''.$reg->metodo.'\')"><i class="entypo-pencil"></i>Editar</a>',
+         "0"=>'<a class="btn btn-info btn-sm btn-icon icon-left" onclick="agregarMetodoEnsayo('.$reg->idmetodo_ensayo.',\''.$reg->metodo.'\')"><i class="entypo-pencil"></i>Añadir</a>',
          "1"=>$reg->metodo,
          "2"=>$reg->descripcion_ensayo
  				);

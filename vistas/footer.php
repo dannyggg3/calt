@@ -9,6 +9,7 @@
 	<script src="../public/assets/js/datatables/datatables.min.js"></script>
 	<script src="../public/assets/js/sweetalert/sweetalert.min.js"></script>
 	<script src="../public/assets/js/bootstrap-select/bootstrap-select.min.js"></script>
+	<script src="../public/assets/js/bootstrap-datepicker.js"></script>
 	
 	<!-- JavaScripts initializations and stuff -->
 	<script src="../public/assets/js/neon-custom.js"></script>

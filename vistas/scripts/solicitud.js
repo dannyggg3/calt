@@ -18,7 +18,42 @@ function init() {
 }
 
 function limpiar() {
-  $("#idsolicitud").val("");$("#numero_solicitud").val("");$("#numero_orden_trabajo_solicitud").val("");$("#fecha_solicitud").val("");$("#tipo_cliente_solicitud").val("");$("#observaciones").val("");$("#forma_de_pago").val("");$("#fecha_estimada_solicitud").val("");$("#usuario_idusuario").val("");$("#cliente_idcliente").val("");$("#total_solicitud").val("");
+
+    //Obtenemos la fecha actual
+    var now = new Date();
+    var day = ("0" + now.getDate()).slice(-2);
+    var month = ("0" + (now.getMonth() + 1)).slice(-2);
+    var today = now.getFullYear() + "-" + (month) + "-" + (day);
+    $('#fecha_solicitud').val(today);
+
+
+
+    $("#tipo_documento").selectpicker();
+
+
+  $("#idsolicitud").val("");
+  $("#numero_solicitud").val("");
+  $("#numero_orden_trabajo_solicitud").val("");
+  $("#tipo_cliente_solicitud").val("");
+  $("#observaciones").val("");
+  $("#forma_de_pago").val("");
+  $("#fecha_estimada_solicitud").val("");
+  $("#usuario_idusuario").val("");
+  $("#cliente_idcliente").val("");
+  $("#cliente_idcliente").selectpicker('refresh');
+  //$("#total_solicitud").val("");
+ 
+  $(".filas").remove();
+  
+  $("#iva1").val("");
+  $("#total").val("");
+  $("#subtotal1").val("");
+
+
+  $("#subtotal_compra").html("$/. 0");
+  $("#iva_compra").html("$/. 0");
+  $("#total_compra").html("$/. 0");
+
 }
 
 function mostrarform(flag) {
@@ -26,8 +61,9 @@ function mostrarform(flag) {
   if (flag) {
       $("#listadoregistros").hide();
       $("#formularioregistros").show();
-      $("#btnGuardar").prop("disabled", false);
+      $("#btnGuardar").hide();
       $("#btnagregar").hide();
+      $("#btnAgrearServicio").show();
   } else {
       $("#listadoregistros").show();
       $("#formularioregistros").hide();
@@ -69,6 +105,39 @@ function listar() {
   }).DataTable();
 }
 
+function listarservicios() {
+    console.log("listar");
+    
+    tabla = $("#tblservicios").dataTable({
+        "aProcessing": true, 
+        "aServerSide": true, 
+        dom: "Bfrtip", 
+        buttons: [{
+                extend: "pdfHtml5",
+                title: "Solicitud"
+            },
+            "copyHtml5",
+            "excelHtml5",
+            "csvHtml5"
+        ],
+        "ajax": {
+            url: "../ajax/solicitud.php?op=listarEnsayo",
+            type: "get",
+            dataType: "json",
+            error: function(e) {
+                console.log(e.responseText);
+            }
+        },
+        "bDestroy": true,
+        "iDisplayLength": 20, 
+        "order": [
+                [0, "desc"]
+            ]
+    }).DataTable();
+  }
+
+
+
 function guardaryeditar(e) {
   e.preventDefault();
   $("#btnGuardar").prop("disabled", true);
@@ -80,7 +149,7 @@ function guardaryeditar(e) {
       contentType: false,
       processData: false,
       success: function(datos) {
-          if (datos==1) {
+          if (datos>1) {
               swal("GUARDADO", "Sus datos han sido guardado", "success");
               mostrarform(false);
               listar();
@@ -95,10 +164,36 @@ function guardaryeditar(e) {
 }
 
 function mostrar(idsolicitud) {
+
+   
+
   $.post("../ajax/solicitud.php?op=mostrar", { idsolicitud: idsolicitud }, function(data, status) {
       data = JSON.parse(data);
       mostrarform(true);
-    $("#idsolicitud").val(data.idsolicitud);$("#numero_solicitud").val(data.numero_solicitud);$("#numero_orden_trabajo_solicitud").val(data.numero_orden_trabajo_solicitud);$("#fecha_solicitud").val(data.fecha_solicitud);$("#tipo_cliente_solicitud").val(data.tipo_cliente_solicitud);$("#observaciones").val(data.observaciones);$("#forma_de_pago").val(data.forma_de_pago);$("#fecha_estimada_solicitud").val(data.fecha_estimada_solicitud);$("#usuario_idusuario").val(data.usuario_idusuario);$("#cliente_idcliente").val(data.cliente_idcliente);$("#total_solicitud").val(data.total_solicitud);
+      $("#btnAgrearServicio").hide();
+    $("#idsolicitud").val(data.idsolicitud);
+    $("#numero_solicitud").val(data.numero_solicitud);
+    $("#numero_orden_trabajo_solicitud").val(data.numero_orden_trabajo_solicitud);
+    $("#fecha_solicitud").val(data.fecha_solicitud);
+    $("#tipo_cliente_solicitud").val(data.tipo_cliente_solicitud);
+    $("#observaciones").val(data.observaciones);
+    $("#forma_de_pago").val(data.forma_de_pago);
+    $("#fecha_estimada_solicitud").val(data.fecha_estimada_solicitud);
+    $("#usuario_idusuario").val(data.usuario_idusuario);
+    $("#cliente_idcliente").val(data.cliente_idcliente);
+    $("#cliente_idcliente").selectpicker('refresh');
+    $("#total_solicitud").val(data.total_solicitud);
+
+    $("#subtotal_compra").html("$/. "+data.subtotal);
+    $("#iva_compra").html("$/. "+data.iva);
+    $("#total_compra").html("$/. "+data.total_solicitud);
+
+
+ $.post("../ajax/solicitud.php?op=listarDetalle&id=" + idsolicitud, function(r) {
+        $("#detalles").html(r);
+    });
+
+
   });
 }
 
@@ -152,5 +247,109 @@ function activar(idsolicitud) {
           } else {}
       });
 }
+var impuesto = 12;
+var cont = 0;
+var detalles = 0;
+$("#btnGuardar").hide();
+
+function agregarEnsayo(idservicio, servicio, precio) {
+
+    var cantidad = 1;
+  
+
+    if (idservicio != "") {
+
+        var subtotal = cantidad * precio;
+
+        var fila = '<tr class="filas" id="fila' + cont + '">' +
+            '<td> <button type="button" class="btn btn-danger" onclick="eliminarDetalle(' + cont + ')">X</button> </td>' +
+            '<td> <input type="hidden" name="servicios_idservicios[]" id="servicios_idservicios[]" value="' + idservicio + '" >' + servicio + '</td>' +
+            '<td> <input type="text" name="descripcion_solicitud_ensayo[]" id="descripcion_solicitud_ensayo[]"  value="" ></td>' +
+            '<td> <input type="text" name="marca_solicitud_ensayo[]" id="marca_solicitud_ensayo[]"  value="" ></td>' +           
+            '<td> <input type="number" name="cantidad[]" id="cantidad[]" onchange="modificarSubtotales()"  value="' + cantidad + '" > </td>' +
+            '<td> <input type="number" name="precio[]" id="precio[]" onchange="modificarSubtotales()" value="' + precio + '"> </td>' +
+            '<td> <span name="subtotal" id="subtotal' + cont + '">' + subtotal + '</span> </td>' +
+            '<td> <a  onclick="modificarSubtotales()" class="btn btn-info btn-sm "><i class="entypo-arrows-ccw"></i></a></td>' +
+            '</tr>';
+        cont++;
+        detalles++;
+
+        $('#detalles').append(fila);
+        modificarSubtotales();
+
+    } else {
+        alert("Error al ingresar el detalle , revisar los datos");
+    }
+}
+
+function modificarSubtotales() {
+
+    console.log("modificar subtotales");
+    var cant = document.getElementsByName("cantidad[]");
+    var prec = document.getElementsByName("precio[]");
+    var sub = document.getElementsByName("subtotal");
+
+    for (var i = 0; i < cant.length; i++) {
+        var inpC = cant[i];
+        var inpP = prec[i];
+        var inpS = sub[i];
+
+        inpS.value = (inpC.value * inpP.value);
+
+        document.getElementsByName("subtotal")[i].innerHTML = inpS.value;
+
+        console.log(inpS.value);
+    }
+
+    calcularTotales();
+}
+
+function calcularTotales() {
+
+    var subt = document.getElementsByName("subtotal");
+
+    var total = 0.0;
+
+    for (var i = 0; i < subt.length; i++) {
+        total += document.getElementsByName("subtotal")[i].value;
+    }
+
+    var ivacompra = (12 * total) / 100;
+
+    $("#subtotal_compra").html("$/. " + total.toFixed(2));
+
+    $("#iva_compra").html("$/. " + ivacompra.toFixed(2));
+
+    var totalcomprah = parseFloat(total) + parseFloat(ivacompra);
+
+    $("#total_compra").html("$/. " + totalcomprah.toFixed(2));
+
+
+    $("#iva1").val(ivacompra.toFixed(2));
+    $("#total").val(totalcomprah.toFixed(2));
+    $("#subtotal1").val(total.toFixed(2));
+
+
+    evaluar();
+}
+
+function evaluar() {
+    if (detalles > 0) {
+        $("#btnGuardar").show();
+    } else {
+        $("#btnGuardar").hide();
+        cont = 0;
+
+    }
+
+
+}
+
+function eliminarDetalle(indice) {
+    $("#fila" + indice).remove();
+    calcularTotales();
+    detalles = detalles - 1;
+}
+
 init();
 
