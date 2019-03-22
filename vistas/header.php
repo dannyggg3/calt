@@ -200,7 +200,7 @@
 					</a>
 					<ul>
 						<li>
-							<a href="#">
+							<a href="solicitud_empresa.php">
 								<span class="title">Solicitudes Empresa</span>
 							</a>
 						</li>
