@@ -109,10 +109,17 @@ if($_SESSION['Solicitudes']==1)
 							</div>
             </div>
             
-            <div class="col-md-6">
+            <div class="col-md-3">
 							<div class="form-group">
 								<label class="control-label" for="empresa_idempresa">Cliente</label>
                 <select name="empresa_idempresa" id="empresa_idempresa" class="form-control selectpicker" data-live-search="true" required></select>
+							</div>
+            </div>
+
+            <div class="col-md-3">
+							<div class="form-group">
+								<label class="control-label" for="id_delegado">Delegado</label>
+                <select name="id_delegado" id="id_delegado" class="form-control selectpicker" data-live-search="true" required></select>
 							</div>
             </div>
 

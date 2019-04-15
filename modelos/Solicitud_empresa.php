@@ -9,7 +9,7 @@
       }
 
       public function insertar(  $numero_solicitud,  $numero_orden_trabajo_solicitud,  $fecha_solicitud, $tipo_cliente_solicitud,  $observaciones, $forma_de_pago, $fecha_estimada_solicitud, $usuario_idusuario, $empresa_idempresa,  $total_solicitud,
-      $subtotal,$iva,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
+      $subtotal,$iva,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio, $id_delegado){
         $sql="INSERT INTO `solicitud_empresa`(
         `numero_solicitud`, 
         `numero_orden_trabajo_solicitud`, 
@@ -38,7 +38,6 @@
         '$iva')";
 
         $solicitud_idsolicitud=ejecutarConsulta_retornarID($sql);
-
         $num_elementos=0;
         $sw=true;
         while ($num_elementos < count($servicios_idservicios)) {
@@ -59,6 +58,11 @@
           ejecutarConsulta($sql_detalle) or $sw=false;
           $num_elementos=$num_elementos+1;
         }
+
+        $sqlDelegado="INSERT INTO `delagar_solicitud` (`solicitud_empresa_idsolicitud_empresa`, `usuario_idusuario`) 
+        VALUES ('$solicitud_empresa_idsolicitud_empresa','$id_delegado')";
+        ejecutarConsulta($sqlDelegado);
+
 
         return $solicitud_idsolicitud;
       }
@@ -94,6 +98,13 @@
         $sql="SELECT * FROM solicitud_empresa where estado=1";
         return ejecutarConsulta($sql);
         }
+
+        public function selectDelegado(){
+          $sql="SELECT * FROM usuario where estado=1";
+          return ejecutarConsulta($sql);
+          }
+
+        
 
         public function listarDetalles($id){
           $sql="SELECT 

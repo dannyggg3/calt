@@ -15,6 +15,12 @@ function init() {
         $("#empresa_idempresa").html(r);
         $('#empresa_idempresa').selectpicker('refresh');
     });
+
+    $.post("../ajax/solicitud_empresa.php?op=mostrarDelegado", function(r) {
+        $("#id_delegado").html(r);
+        $('#id_delegado').selectpicker('refresh');
+    });
+
 }
 
 function limpiar() {
@@ -39,6 +45,10 @@ function limpiar() {
   $("#empresa_idempresa").val("");
   $("#empresa_idempresa").selectpicker('refresh');
   //$("#total_solicitud").val("");
+
+  $("#id_delegado").val("");
+  $("#id_delegado").selectpicker('refresh');
+  
  
   $(".filas").remove();
   

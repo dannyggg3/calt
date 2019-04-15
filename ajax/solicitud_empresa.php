@@ -20,6 +20,9 @@ $empresa_idempresa=isset($_POST["empresa_idempresa"])? limpiarCadena($_POST["emp
 $total_solicitud=isset($_POST["total"])? limpiarCadena($_POST["total"]):"";
 $subtotal=isset($_POST["subtotal1"])? limpiarCadena($_POST["subtotal1"]):"";
 $iva=isset($_POST["iva1"])? limpiarCadena($_POST["iva1"]):"";
+$id_delegado=isset($_POST["id_delegado"])? limpiarCadena($_POST["id_delegado"]):"";
+
+
 
 
 
@@ -30,7 +33,7 @@ switch ($_GET["op"]){
 
   
         $rspta=$solicitud->insertar($numero_solicitud,  $numero_orden_trabajo_solicitud,  $fecha_solicitud, $tipo_cliente_solicitud,  $observaciones, $forma_de_pago, $fecha_estimada_solicitud, $usuario_idusuario, $empresa_idempresa,  $total_solicitud,
-        $subtotal,$iva,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio']);
+        $subtotal,$iva,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio'],$id_delegado);
          echo $rspta;
   
     
@@ -194,7 +197,18 @@ switch ($_GET["op"]){
                echo '<option value="'.$reg->idsolicitud_empresa.'">'.$reg->numero_solicitud.'</option>';
 
              }
-	break;
+  break;
+  
+
+  case 'mostrarDelegado':
+  $rspta=$solicitud->selectDelegado();
+  echo '<option value="" > -- SELECCIONE --- </option>';
+  while ($reg = $rspta->fetch_object())
+          {
+            echo '<option value="'.$reg->idusuario.'">'.$reg->nombre_usuario.'</option>';
+
+          }
+  break;
 
 }
     
