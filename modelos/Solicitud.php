@@ -10,7 +10,7 @@
 
       
 
-      public function insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
+      public function insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
         $sql="INSERT INTO solicitud (numero_solicitud,numero_orden_trabajo_solicitud,fecha_solicitud,tipo_cliente_solicitud,observaciones,forma_de_pago,fecha_estimada_solicitud,usuario_idusuario,cliente_idcliente,total_solicitud,subtotal,iva)
          VALUES ('$numero_solicitud','$numero_orden_trabajo_solicitud','$fecha_solicitud','$tipo_cliente_solicitud','$observaciones','$forma_de_pago','$fecha_estimada_solicitud','$usuario_idusuario','$cliente_idcliente','$total_solicitud','$subtotal','$iva')";
           
@@ -30,6 +30,12 @@
           ejecutarConsulta($sql_detalle) or $sw=false;
           $num_elementos=$num_elementos+1;
         }
+
+        $sqlDelegado="INSERT INTO `delagar_solicitud`(`usuario_idusuario`, `solicitud_idsolicitud`)
+        VALUES ('$id_delegado','$solicitud_idsolicitud')";
+        ejecutarConsulta($sqlDelegado);
+
+
         return $solicitud_idsolicitud;
       }
 

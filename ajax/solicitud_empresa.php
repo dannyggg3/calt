@@ -33,7 +33,7 @@ switch ($_GET["op"]){
 
   
         $rspta=$solicitud->insertar($numero_solicitud,  $numero_orden_trabajo_solicitud,  $fecha_solicitud, $tipo_cliente_solicitud,  $observaciones, $forma_de_pago, $fecha_estimada_solicitud, $usuario_idusuario, $empresa_idempresa,  $total_solicitud,
-        $subtotal,$iva,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio'],$id_delegado);
+        $subtotal,$iva,$id_delegado,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio']);
          echo $rspta;
   
     

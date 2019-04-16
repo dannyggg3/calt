@@ -209,6 +209,11 @@
 								<span class="title">Solicitudes Clientes</span>
 							</a>
 						</li>
+						<li>
+							<a href="delagar_solicitud.php">
+								<span class="title">Delegar Solicitud</span>
+							</a>
+						</li>
 					</ul>
 				</li>
 

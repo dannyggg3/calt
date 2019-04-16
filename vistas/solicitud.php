@@ -88,8 +88,13 @@ if($_SESSION['Solicitudes']==1)
             <div class="col-md-3">
 							<div class="form-group">
 								<label class="control-label" for="forma_de_pago">Forma de pago</label>
-                <input type="text" class="form-control" id="forma_de_pago" name="forma_de_pago" required>
-							</div>
+                <!-- <input type="text" class="form-control" id="forma_de_pago" name="forma_de_pago" required> -->
+                <select class="form-control" name="forma_de_pago" id="forma_de_pago" required>
+               <option value="Contado">Contado</option>
+               <option value="30 Días">30 Días</option>
+               <option value="60 Días">60 Días</option>
+                </select>
+            	</div>
             </div>
             
             
@@ -104,13 +109,20 @@ if($_SESSION['Solicitudes']==1)
 							</div>
             </div>
             
-            <div class="col-md-6">
+            <div class="col-md-3">
 							<div class="form-group">
 								<label class="control-label" for="cliente_idcliente">Cliente</label>
                 <select name="cliente_idcliente" id="cliente_idcliente" class="form-control selectpicker" data-live-search="true" required></select>
 							</div>
             </div>
 
+            <div class="col-md-3">
+							<div class="form-group">
+								<label class="control-label" for="id_delegado">Delegado</label>
+                <select name="id_delegado" id="id_delegado" class="form-control selectpicker" data-live-search="true" required></select>
+							</div>
+            </div>
+ 
             <div class="col-md-3">
 							<div class="form-group">
               <label class="control-label" for="btnAgrear"></label>

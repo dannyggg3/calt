@@ -19,6 +19,7 @@ $cliente_idcliente=isset($_POST["cliente_idcliente"])? limpiarCadena($_POST["cli
 $total_solicitud=isset($_POST["total"])? limpiarCadena($_POST["total"]):"";
 $subtotal=isset($_POST["subtotal1"])? limpiarCadena($_POST["subtotal1"]):"";
 $iva=isset($_POST["iva1"])? limpiarCadena($_POST["iva1"]):"";
+$id_delegado=isset($_POST["id_delegado"])? limpiarCadena($_POST["id_delegado"]):"";
 
 
 
@@ -28,7 +29,7 @@ switch ($_GET["op"]){
     case 'guardaryeditar':
 
     //if (empty($idsolicitud)){
-        $rspta=$solicitud->insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio']);
+        $rspta=$solicitud->insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio']);
          echo $rspta;
    //}
     // else {
