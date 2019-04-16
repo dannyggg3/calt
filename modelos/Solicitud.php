@@ -69,10 +69,71 @@
         return ejecutarConsulta($sql);
         }
 
+
+
         public function select(){
         $sql="SELECT * FROM solicitud where estado=1";
         return ejecutarConsulta($sql);
         }
+
+        public function cabeceraSolicitud($idsolicitud){
+          $sql="SELECT 
+          `usuario`.`idusuario`,
+          `usuario`.`nombre_usuario`,
+          `usuario`.`cedula_usuario`,
+          `usuario`.`telefono_usuario`,
+          `usuario`.`celular_usuario`,
+          `usuario`.`direccion_usuario`,
+          `usuario`.`email_usuario`,
+          `usuario`.`login_usuario`,
+          `usuario`.`cargo_usuario`,
+          `usuario`.`clave_usuario`,
+          `usuario`.`imagen_usuario`,
+          `cliente`.`idcliente`,
+          `cliente`.`cedula_cliente`,
+          `cliente`.`codigo_cliente`,
+          `cliente`.`nombre_cliente`,
+          `cliente`.`telefono_cliente`,
+          `cliente`.`ciudad_cliente`,
+          `cliente`.`direccion_cliente`,
+          `cliente`.`cargo_cliente`,
+          `cliente`.`email_cliente`,
+          `solicitud`.`idsolicitud`,
+          `solicitud`.`numero_solicitud`,
+          `solicitud`.`numero_orden_trabajo_solicitud`,
+          `solicitud`.`fecha_solicitud`,
+          `solicitud`.`tipo_cliente_solicitud`,
+          `solicitud`.`observaciones`,
+          `solicitud`.`observaciones_cliente`,
+          `solicitud`.`forma_de_pago`,
+          `solicitud`.`fecha_estimada_solicitud`,
+          `solicitud`.`usuario_idusuario`,
+          `solicitud`.`cliente_idcliente`,
+          `solicitud`.`total_solicitud`,
+          `solicitud`.`subtotal`,
+          `solicitud`.`iva`
+        FROM
+          `solicitud`
+          INNER JOIN `cliente` ON (`solicitud`.`cliente_idcliente` = `cliente`.`idcliente`)
+          INNER JOIN `usuario` ON (`solicitud`.`usuario_idusuario` = `usuario`.`idusuario`)
+          WHERE `solicitud`.`idsolicitud` = '$idsolicitud'
+        ";
+          return ejecutarConsulta($sql);
+          }
+
+          public function select_delegado($idsolicitud){
+            $sql="SELECT 
+            `usuario`.`nombre_usuario`,
+            `delagar_solicitud`.`iddelagar_solicitud`,
+            `solicitud`.`idsolicitud`
+          FROM
+            `delagar_solicitud`
+            INNER JOIN `solicitud` ON (`delagar_solicitud`.`solicitud_idsolicitud` = `solicitud`.`idsolicitud`)
+            INNER JOIN `usuario` ON (`delagar_solicitud`.`usuario_idusuario` = `usuario`.`idusuario`)
+            WHERE `solicitud`.`idsolicitud` = '$idsolicitud'
+          ";
+            return ejecutarConsulta($sql);
+            }
 
         public function listarDetalles($id){
           $sql="SELECT solicitud_ensayo.*,servicios.nombre,solicitud.total_solicitud,solicitud.subtotal,solicitud.iva FROM `solicitud_ensayo`

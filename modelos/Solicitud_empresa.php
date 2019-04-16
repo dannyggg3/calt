@@ -122,6 +122,7 @@
           `solicitud_empresa`.`idsolicitud_empresa`,
           `solicitud_empresa`.`tipo_cliente_solicitud`,
           `solicitud_empresa`.`observaciones`,
+          `solicitud_empresa`.`observaciones_cliente`,
           `solicitud_empresa`.`forma_de_pago`,
           `solicitud_empresa`.`fecha_estimada_solicitud`,
           `solicitud_empresa`.`usuario_idusuario`,

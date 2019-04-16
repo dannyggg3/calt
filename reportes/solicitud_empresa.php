@@ -32,9 +32,12 @@ $email_empresa=$reg->email_empresa;
 $ruc_empresa=$reg->ruc_empresa;
 $forma_pago=$reg->forma_de_pago;
 $observaciones=$reg->observaciones;
+$observaciones_cliente=$reg->observaciones_cliente;
 
 //usuario
 $nombre_usuario=$reg->nombre_usuario;
+
+$fecha_estimada=$reg->fecha_estimada_solicitud;
 
 
 
@@ -42,6 +45,38 @@ $nombre_usuario=$reg->nombre_usuario;
 $rspta=$solicitud->select_delegado($id_solicitud);
 $reg=$rspta->fetch_object();
 $delegado_soliciud=$reg->nombre_usuario;
+
+
+//detalle de la solicitud
+$rspta=$solicitud->listarDetalles($id_solicitud);
+
+$detalle_solicitud='';
+$cont=0;
+$total_muestras=0;
+while ($reg=$rspta->fetch_object()){
+$total_muestras=$total_muestras+$reg->cantidad_muestra;
+$detalle_soliciud .='
+<TR VALIGN=TOP>
+<TD ALIGN=CENTER WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+	<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$reg->nombre.'</B></FONT></P>
+</TD>
+<TD ALIGN=CENTER WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+	<P ><FONT FACE="Times New Roman, serif"><B>'.$reg->descripcion_solicitud_ensayo.'</B></FONT>
+	</P>
+</TD>
+<TD ALIGN=CENTER WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+	<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$reg->marca_solicitud_ensayo.'</B></FONT></P>
+</TD>
+<TD ALIGN=CENTER WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+	<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$reg->cantidad_muestra.'</B></FONT></P>
+</TD>
+</TR>';
+$cont++;
+}
+
+
+
+
 
 $html='
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -160,7 +195,7 @@ $html='
 			<P><FONT FACE="Times New Roman, serif">Entidad/Empresa:</FONT></P>
 		</TD>
 		<TD WIDTH=245 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$nombre_empresa.'</B></FONT></P>
+			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$codigo_cliente.'</B></FONT></P>
 		</TD>
 		<TD ROWSPAN=2 WIDTH=66 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
 			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif">Dirección:</FONT></P>
@@ -293,138 +328,15 @@ $html='
 			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>(UNIDADES)</B></FONT></P>
 		</TD>
 	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>ENSAYO 1</B></FONT></P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>YGYGNY GNYG
-			GNY GYNG YGNY GYNG </B></FONT>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>YGNYGNYNG
-			YN</B></FONT></P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>56767</B></FONT></P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
-	<TR VALIGN=TOP>
-		<TD WIDTH=188 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=181 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=157 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-		<TD WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><BR>
-			</P>
-		</TD>
-	</TR>
+	'.$detalle_soliciud.'
+	
 	<TR VALIGN=TOP>
 		<TD ALIGN=RIGHT COLSPAN=3 WIDTH=555 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
 			<P ><FONT FACE="Times New Roman, serif"><B>TOTAL:  </B></FONT>
 			</P>
 		</TD>
 		<TD ALIGN=CENTER WIDTH=152 BGCOLOR="#ffffff" STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>676875</B></FONT></P>
+			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$total_muestras.'</B></FONT></P>
 		</TD>
 	</TR>
 </TABLE>
@@ -497,11 +409,11 @@ $html='
 		<TD WIDTH=119 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
 			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>1999/09/09</B></FONT></P>
 		</TD>
-		<TD COLSPAN=2 WIDTH=193 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+		<TD  COLSPAN=2 WIDTH=193 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
 			<P><FONT FACE="Times New Roman, serif">Fecha de recepción:</FONT></P>
 		</TD>
-		<TD WIDTH=124 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>1999/09/09</B></FONT></P>
+		<TD ALIGN=CENTER WIDTH=124 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+			<P ><FONT FACE="Times New Roman, serif"><B>1999/09/09</B></FONT></P>
 		</TD>
 	</TR>
 	<TR VALIGN=TOP>
@@ -509,8 +421,8 @@ $html='
 			<P><FONT FACE="Times New Roman, serif">Fecha estimada de entrega
 			del informe de resultados:</FONT></P>
 		</TD>
-		<TD COLSPAN=2 WIDTH=261 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
-			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>1999/09/09</B></FONT></P>
+		<TD ALIGN=CENTER COLSPAN=2 WIDTH=261 STYLE="border: 1px solid #00000a; padding: 0in 0.08in">
+			<P ALIGN=CENTER><FONT FACE="Times New Roman, serif"><B>'.$fecha_estimada.'</B></FONT></P>
 		</TD>
 	</TR>
 </TABLE>
@@ -531,7 +443,7 @@ $html='
 			SOLICITUD DE PRUEBAS, para constancia de lo expuesto, fimo el
 			presente documento.</FONT></P>
 			<P STYLE="margin-bottom: 0in"><FONT FACE="Times New Roman, serif"><B>OBSERVACIONES:
-			sdjhsf uh nhn gygn ygny gy gy ng ygn y ng yn gy ng</B></FONT></P>
+			'.$observaciones_cliente.'</B></FONT></P>
 			<P ALIGN=CENTER><BR>
 			</P>
 		</TD>
