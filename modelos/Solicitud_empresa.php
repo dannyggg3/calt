@@ -105,6 +105,63 @@
           return ejecutarConsulta($sql);
           }
 
+        public function cabeceraSolicitud($idsolicitud_empresa)
+        {
+          $sql="SELECT 
+          `solicitud_empresa`.`numero_solicitud`,
+          `solicitud_empresa`.`numero_orden_trabajo_solicitud`,
+          `solicitud_empresa`.`fecha_solicitud`,
+          `empresa`.`nombre_empresa`,
+          `solicitud_empresa`.`idsolicitud_empresa`,
+          `solicitud_empresa`.`tipo_cliente_solicitud`,
+          `solicitud_empresa`.`observaciones`,
+          `solicitud_empresa`.`forma_de_pago`,
+          `solicitud_empresa`.`fecha_estimada_solicitud`,
+          `solicitud_empresa`.`usuario_idusuario`,
+          `solicitud_empresa`.`empresa_idempresa`,
+          `solicitud_empresa`.`total_solicitud`,
+          `solicitud_empresa`.`subtotal`,
+          `solicitud_empresa`.`iva`,
+          `usuario`.`nombre_usuario`,
+          `usuario`.`cedula_usuario`,
+          `empresa`.`ruc_empresa`,
+          `empresa`.`codigo_empresa`,
+          `empresa`.`email_empresa`,
+          `empresa`.`telefono_empresa`,
+          `empresa`.`direccion_empresa`,
+          `empresa`.`ciudad_empresa`,
+          `empresa`.`idempresa`,
+          `usuario`.`idusuario`,
+          `usuario`.`telefono_usuario`,
+          `usuario`.`celular_usuario`,
+          `usuario`.`direccion_usuario`,
+          `usuario`.`email_usuario`,
+          `usuario`.`login_usuario`,
+          `usuario`.`cargo_usuario`,
+          `usuario`.`clave_usuario`,
+          `usuario`.`imagen_usuario`
+        FROM
+          `solicitud_empresa`
+          INNER JOIN `empresa` ON (`solicitud_empresa`.`empresa_idempresa` = `empresa`.`idempresa`)
+          INNER JOIN `usuario` ON (`solicitud_empresa`.`usuario_idusuario` = `usuario`.`idusuario`)
+          WHERE `solicitud_empresa`.`idsolicitud_empresa` = '$idsolicitud_empresa'
+        ";
+         return ejecutarConsulta($sql);
+        }
+
+        public function select_delegado($idsolicitud_empresa){
+          $sql="SELECT 
+          `usuario`.`nombre_usuario`,
+          `solicitud_empresa`.`idsolicitud_empresa`,
+          `delagar_solicitud`.`iddelagar_solicitud`
+        FROM
+          `delagar_solicitud`
+          INNER JOIN `solicitud_empresa` ON (`delagar_solicitud`.`solicitud_empresa_idsolicitud_empresa` = `solicitud_empresa`.`idsolicitud_empresa`)
+          INNER JOIN `usuario` ON (`delagar_solicitud`.`usuario_idusuario` = `usuario`.`idusuario`)
+          WHERE `solicitud_empresa`.`idsolicitud_empresa` = '$idsolicitud_empresa'
+        ";
+          return ejecutarConsulta($sql);
+          }
         
 
         public function listarDetalles($id){

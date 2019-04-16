@@ -8,8 +8,6 @@
     
       }
 
-      
-
       public function insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
         $sql="INSERT INTO solicitud (numero_solicitud,numero_orden_trabajo_solicitud,fecha_solicitud,tipo_cliente_solicitud,observaciones,forma_de_pago,fecha_estimada_solicitud,usuario_idusuario,cliente_idcliente,total_solicitud,subtotal,iva)
          VALUES ('$numero_solicitud','$numero_orden_trabajo_solicitud','$fecha_solicitud','$tipo_cliente_solicitud','$observaciones','$forma_de_pago','$fecha_estimada_solicitud','$usuario_idusuario','$cliente_idcliente','$total_solicitud','$subtotal','$iva')";

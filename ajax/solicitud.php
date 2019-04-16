@@ -55,13 +55,16 @@ switch ($_GET["op"]){
     
     case 'listar':
 		$rspta=$solicitud->listar();
-		 $data= Array();
+     $data= Array();
+     $url='../reportes/solicitud_cliente.php?id=';
  		while ($reg=$rspta->fetch_object()){
  			$data[]=array(
          "0"=>($reg->estado)?'<a class="btn btn-info btn-sm" onclick="mostrar('.$reg->idsolicitud.')"><i class="entypo-eye"></i></a>'.
-         ' <a class="btn btn-danger btn-sm" onclick="desactivar('.$reg->idsolicitud.')"><i class="entypo-cancel"></i></a>':
+         ' <a class="btn btn-danger btn-sm" onclick="desactivar('.$reg->idsolicitud.')"><i class="entypo-cancel"></i></a>'.
+         ' <a target="_blank" href="'.$url.$reg->idsolicitud.'" class="btn btn-primary btn-sm" ><i class="entypo-export"></i></a>':
          '<a class="btn btn-info btn-sm" onclick="mostrar('.$reg->idsolicitud.')"><i class="entypo-eye"></i></a>'.
-         ' <a class="btn btn-green btn-sm" onclick="activar('.$reg->idsolicitud.')"><i class="entypo-check"></i></a>',
+         ' <a class="btn btn-green btn-sm" onclick="activar('.$reg->idsolicitud.')"><i class="entypo-check"></i></a>'.
+         ' <a target="_blank" href="'.$url.$reg->idsolicitud.'" class="btn btn-primary btn-sm" ><i class="entypo-export"></i></a>',
          "1"=>$reg->numero_solicitud,
          "2"=>$reg->numero_orden_trabajo_solicitud,
          "3"=>$reg->fecha_solicitud,
