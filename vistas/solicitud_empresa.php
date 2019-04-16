@@ -69,8 +69,12 @@ if($_SESSION['Solicitudes']==1)
             <div class="col-md-3">
 							<div class="form-group">
 								<label class="control-label" for="tipo_cliente_solicitud">Tipo de cliente</label>
-                <input type="text" class="form-control " id="tipo_cliente_solicitud" name="tipo_cliente_solicitud" required>
-							</div>
+                <!-- <input type="text" class="form-control " id="tipo_cliente_solicitud" name="tipo_cliente_solicitud" required> -->
+                <select class="form-control" name="tipo_cliente_solicitud" id="tipo_cliente_solicitud" required>
+               <option value="Interno">Interno</option>
+               <option value="Externo">Externo</option>
+                </select>
+              </div>
 						</div>
 						
           </div>
@@ -98,6 +102,17 @@ if($_SESSION['Solicitudes']==1)
             </div>
             
             
+          </div>
+
+          <div class="row">
+						
+						<div class="col-md-12">
+							<div class="form-group">
+								<label class="control-label" for="observaciones_cliente">Observaciones de acuerdo del cliente</label>
+                <input type="text" class="form-control" id="observaciones_cliente" name="observaciones_cliente" required>
+							</div>
+            </div>
+               
           </div>
           
           <div class="row">
@@ -143,6 +158,7 @@ if($_SESSION['Solicitudes']==1)
                       <th>Ensayo</th>
                       <th>Descripción</th>
                       <th>Marca</th>
+                      <th>Muestras</th>
                       <th>Cantidad</th>
                       <th>Costo</th>
                       <th>Subtotal</th>
@@ -152,6 +168,7 @@ if($_SESSION['Solicitudes']==1)
 
                     <tfoot>
                     <tr>
+                    <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -167,11 +184,13 @@ if($_SESSION['Solicitudes']==1)
                     <td></td>
                     <td></td>
                     <td></td>
+                    <td></td>
                     <td>IVA 12%</td>
                     <td><h4 id="iva_compra" style="text-align: right">$/. 0.00/</h4><input type="hidden" name="iva1" id="iva1"></td>
                     </tr>
 
                     <tr>
+                      <th></th>
                       <th></th>
                       <th></th>
                       <th></th>

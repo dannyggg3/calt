@@ -8,19 +8,24 @@
     
       }
 
-      public function insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
-        $sql="INSERT INTO solicitud (numero_solicitud,numero_orden_trabajo_solicitud,fecha_solicitud,tipo_cliente_solicitud,observaciones,forma_de_pago,fecha_estimada_solicitud,usuario_idusuario,cliente_idcliente,total_solicitud,subtotal,iva)
-         VALUES ('$numero_solicitud','$numero_orden_trabajo_solicitud','$fecha_solicitud','$tipo_cliente_solicitud','$observaciones','$forma_de_pago','$fecha_estimada_solicitud','$usuario_idusuario','$cliente_idcliente','$total_solicitud','$subtotal','$iva')";
+      public function insertar($numero_solicitud,$numero_orden_trabajo_solicitud,
+      $fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$observaciones_cliente,
+      $forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,
+      $total_solicitud,$subtotal,$iva,$id_delegado,$servicios_idservicios, 
+      $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio,$cantidad_muestra){
+        $sql="INSERT INTO solicitud (numero_solicitud,numero_orden_trabajo_solicitud,fecha_solicitud,tipo_cliente_solicitud,observaciones,observaciones_cliente,forma_de_pago,fecha_estimada_solicitud,usuario_idusuario,cliente_idcliente,total_solicitud,subtotal,iva)
+         VALUES ('$numero_solicitud','$numero_orden_trabajo_solicitud','$fecha_solicitud','$tipo_cliente_solicitud','$observaciones','$observaciones_cliente','$forma_de_pago','$fecha_estimada_solicitud','$usuario_idusuario','$cliente_idcliente','$total_solicitud','$subtotal','$iva')";
           
         $solicitud_idsolicitud=ejecutarConsulta_retornarID($sql);
 
         $num_elementos=0;
         $sw=true;
         while ($num_elementos < count($servicios_idservicios)) {
-          $sql_detalle=sprintf("INSERT INTO `solicitud_ensayo`( `descripcion_solicitud_ensayo`, `marca_solicitud_ensayo`, `cantidad`, `precio`, `solicitud_idsolicitud`, `servicios_idservicios`) 
-          VALUES ('%s','%s','%s','%s','%s','%s')",
+          $sql_detalle=sprintf("INSERT INTO `solicitud_ensayo`( `descripcion_solicitud_ensayo`, `marca_solicitud_ensayo`,cantidad_muestra, `cantidad`, `precio`, `solicitud_idsolicitud`, `servicios_idservicios`) 
+          VALUES ('%s','%s','%s','%s','%s','%s','%s')",
           $descripcion_solicitud_ensayo[$num_elementos],
           $marca_solicitud_ensayo[$num_elementos],
+          $cantidad_muestra[$num_elementos],
           $cantidad[$num_elementos],
           $precio[$num_elementos],
           $solicitud_idsolicitud,

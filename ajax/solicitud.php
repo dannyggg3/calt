@@ -12,6 +12,8 @@ $numero_orden_trabajo_solicitud=isset($_POST["numero_orden_trabajo_solicitud"])?
 $fecha_solicitud=isset($_POST["fecha_solicitud"])? limpiarCadena($_POST["fecha_solicitud"]):"";
 $tipo_cliente_solicitud=isset($_POST["tipo_cliente_solicitud"])? limpiarCadena($_POST["tipo_cliente_solicitud"]):"";
 $observaciones=isset($_POST["observaciones"])? limpiarCadena($_POST["observaciones"]):"";
+$observaciones_cliente=isset($_POST["observaciones_cliente"])? limpiarCadena($_POST["observaciones_cliente"]):"";
+
 $forma_de_pago=isset($_POST["forma_de_pago"])? limpiarCadena($_POST["forma_de_pago"]):"";
 $fecha_estimada_solicitud=isset($_POST["fecha_estimada_solicitud"])? limpiarCadena($_POST["fecha_estimada_solicitud"]):"";
 $usuario_idusuario=$_SESSION['idusuario'];
@@ -29,7 +31,9 @@ switch ($_GET["op"]){
     case 'guardaryeditar':
 
     //if (empty($idsolicitud)){
-        $rspta=$solicitud->insertar($numero_solicitud,$numero_orden_trabajo_solicitud,$fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio']);
+        $rspta=$solicitud->insertar($numero_solicitud,$numero_orden_trabajo_solicitud,
+        $fecha_solicitud,$tipo_cliente_solicitud,$observaciones,$observaciones_cliente,
+        $forma_de_pago,$fecha_estimada_solicitud,$usuario_idusuario,$cliente_idcliente,$total_solicitud,$subtotal,$iva,$id_delegado,$_POST['servicios_idservicios'], $_POST['descripcion_solicitud_ensayo'], $_POST['marca_solicitud_ensayo'], $_POST['cantidad'], $_POST['precio'], $_POST['cantidad_muestra']);
          echo $rspta;
    //}
     // else {
@@ -126,6 +130,7 @@ switch ($_GET["op"]){
     <th>Ensayo</th>
     <th>Descripción</th>
     <th>Marca</th>
+    <th>Muestras</th>
     <th>Cantidad</th>
     <th>Costo</th>
     <th>Subtotal</th>
@@ -133,6 +138,7 @@ switch ($_GET["op"]){
   
   <tfoot>
                     <tr>
+                    <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -148,11 +154,13 @@ switch ($_GET["op"]){
                     <td></td>
                     <td></td>
                     <td></td>
+                    <td></td>
                     <td>IVA 12%</td>
                     <td><h4 id="iva_compra" style="text-align: right" >$/. '.$regTotales->iva.'/</h4><input type="hidden" name="iva1" id="iva1"></td>
                     </tr>
 
                     <tr>
+                      <th></th>
                       <th></th>
                       <th></th>
                       <th></th>
@@ -179,7 +187,8 @@ switch ($_GET["op"]){
       '<td> <button type="button" class="btn btn-danger" >X</button> </td>'.
             '<td> <input type="hidden" name="servicios_idservicios[]" id="servicios_idservicios[]" value="' . $reg->servicios_idservicios . '" >' . $reg->nombre . '</td>'.
             '<td> <input type="text" name="descripcion_solicitud_ensayo[]" id="descripcion_solicitud_ensayo[]"  value="'.$reg->descripcion_solicitud_ensayo.'" ></td>'.
-            '<td> <input type="text" name="marca_solicitud_ensayo[]" id="marca_solicitud_ensayo[]"  value="'.$reg->marca_solicitud_ensayo.'" ></td>'.          
+            '<td> <input type="text" name="marca_solicitud_ensayo[]" id="marca_solicitud_ensayo[]"  value="'.$reg->marca_solicitud_ensayo.'" ></td>'. 
+            '<td> <input type="number" name="cantidad_muestra[]" id="cantidad_muestra[]" value="'.$reg->cantidad_muestra.'" > </td>'.
             '<td> <input type="number" name="cantidad[]" id="cantidad[]" onchange="modificarSubtotales()"  value="'.$reg->cantidad.'" > </td>'.
             '<td> <input type="number" name="precio[]" id="precio[]" onchange="modificarSubtotales()" value="'.$reg->precio.'"> </td>'.
             '<td> <span name="subtotal" id="subtotal' . $cont . '">' . $subtotal . '</span> </td>'.

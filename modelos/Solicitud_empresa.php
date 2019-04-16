@@ -8,14 +8,18 @@
     
       }
 
-      public function insertar(  $numero_solicitud,  $numero_orden_trabajo_solicitud,  $fecha_solicitud, $tipo_cliente_solicitud,  $observaciones, $forma_de_pago, $fecha_estimada_solicitud, $usuario_idusuario, $empresa_idempresa,  $total_solicitud,
-      $subtotal,$iva,$id_delegado,$servicios_idservicios, $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio){
+      public function insertar(  $numero_solicitud,  $numero_orden_trabajo_solicitud,  
+      $fecha_solicitud, $tipo_cliente_solicitud,  $observaciones, $observaciones_cliente,
+      $forma_de_pago, $fecha_estimada_solicitud, $usuario_idusuario, $empresa_idempresa,  
+      $total_solicitud, $subtotal,$iva,$id_delegado,$servicios_idservicios, 
+      $descripcion_solicitud_ensayo, $marca_solicitud_ensayo, $cantidad, $precio, $cantidad_muestra){
         $sql="INSERT INTO `solicitud_empresa`(
         `numero_solicitud`, 
         `numero_orden_trabajo_solicitud`, 
         `fecha_solicitud`, 
         `tipo_cliente_solicitud`, 
         `observaciones`, 
+         observaciones_cliente,
         `forma_de_pago`,
         `fecha_estimada_solicitud`,
         `usuario_idusuario`, 
@@ -29,6 +33,7 @@
         '$fecha_solicitud', 
         '$tipo_cliente_solicitud',  
         '$observaciones', 
+        '$observaciones_cliente',
         '$forma_de_pago',  
         '$fecha_estimada_solicitud',  
         '$usuario_idusuario',  
@@ -45,14 +50,16 @@
           $sql_detalle=sprintf("INSERT INTO `solicitud_ensayo_empresa`( 
           `descripcion_solicitud_ensayo`, 
           `marca_solicitud_ensayo`, 
-          `cantidad`, 
+          `cantidad`,
+          `cantidad_muestra`, 
           `precio`, 
           `servicios_idservicios`, 
           `solicitud_empresa_idsolicitud`) 
-          VALUES ('%s','%s','%s','%s','%s','%s')" ,
+          VALUES ('%s','%s','%s','%s','%s','%s','%s')" ,
           $descripcion_solicitud_ensayo[$num_elementos],
           $marca_solicitud_ensayo[$num_elementos],
           $cantidad[$num_elementos],
+          $cantidad_muestra[$num_elementos],
           $precio[$num_elementos],
           $servicios_idservicios[$num_elementos],
           $solicitud_idsolicitud);

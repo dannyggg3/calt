@@ -39,6 +39,7 @@ function limpiar() {
   $("#numero_orden_trabajo_solicitud").val("");
   $("#tipo_cliente_solicitud").val("");
   $("#observaciones").val("");
+  $("#observaciones_cliente").val("");
   $("#forma_de_pago").val("");
   $("#fecha_estimada_solicitud").val("");
   $("#usuario_idusuario").val("");
@@ -184,6 +185,7 @@ function mostrar(idsolicitud_empresa) {
     $("#fecha_solicitud").val(data.fecha_solicitud);
     $("#tipo_cliente_solicitud").val(data.tipo_cliente_solicitud);
     $("#observaciones").val(data.observaciones);
+    $("#observaciones_cliente").val(data.observaciones_cliente);
     $("#forma_de_pago").val(data.forma_de_pago);
     $("#fecha_estimada_solicitud").val(data.fecha_estimada_solicitud);
     $("#usuario_idusuario").val(data.usuario_idusuario);
@@ -273,6 +275,7 @@ function agregarEnsayo(idservicio, servicio, precio) {
             '<td> <input type="hidden" name="servicios_idservicios[]" id="servicios_idservicios[]" value="' + idservicio + '" >' + servicio + '</td>' +
             '<td> <input type="text" name="descripcion_solicitud_ensayo[]" id="descripcion_solicitud_ensayo[]"  value="" ></td>' +
             '<td> <input type="text" name="marca_solicitud_ensayo[]" id="marca_solicitud_ensayo[]"  value="" ></td>' +           
+            '<td> <input type="number" name="cantidad_muestra[]" id="cantidad_muestra[]"  value="1" > </td>' +         
             '<td> <input type="number" name="cantidad[]" id="cantidad[]" onchange="modificarSubtotales()"  value="' + cantidad + '" > </td>' +
             '<td> <input type="number" name="precio[]" id="precio[]" onchange="modificarSubtotales()" value="' + precio + '"> </td>' +
             '<td> <span name="subtotal" id="subtotal' + cont + '">' + subtotal + '</span> </td>' +
