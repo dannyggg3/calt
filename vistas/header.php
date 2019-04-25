@@ -225,8 +225,8 @@
 					</a>
 					<ul>
 						<li>
-							<a href="abraramiento_suela.php">
-								<span class="title">Abraramiento de suela</span>
+							<a href="abrasamiento_suela.php">
+								<span class="title">Abrasamiento de suela</span>
 							</a>
 						</li>
 					</ul>
