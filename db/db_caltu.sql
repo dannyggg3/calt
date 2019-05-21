@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 4.8.4
+-- version 4.8.5
 -- https://www.phpmyadmin.net/
 --
--- Servidor: localhost
--- Tiempo de generación: 20-03-2019 a las 19:00:01
--- Versión del servidor: 10.1.37-MariaDB
--- Versión de PHP: 7.3.1
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 21-05-2019 a las 13:51:25
+-- Versión del servidor: 10.1.40-MariaDB
+-- Versión de PHP: 7.3.5
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -46,7 +46,7 @@ CREATE TABLE `cliente` (
 --
 
 INSERT INTO `cliente` (`idcliente`, `cedula_cliente`, `codigo_cliente`, `nombre_cliente`, `telefono_cliente`, `ciudad_cliente`, `direccion_cliente`, `cargo_cliente`, `email_cliente`, `estado`) VALUES
-(2, '0504353210', '0504353210', 'DANNY GARCIA', '0323806304', 'LATACUNGA', 'LATACUNGA 2 DE MAYO Y GUAYAQUIL', 'GERENTE', 'dannyggg23@gmail.com', 1);
+(2, '1805195540', '1805195540', 'AMANDA ARCOS', '032830732', 'PELILEO', 'OLMEDO', 'GERENTE', 'amanditaarcos@gmail.com', 1);
 
 -- --------------------------------------------------------
 
@@ -56,8 +56,9 @@ INSERT INTO `cliente` (`idcliente`, `cedula_cliente`, `codigo_cliente`, `nombre_
 
 CREATE TABLE `delagar_solicitud` (
   `iddelagar_solicitud` int(11) NOT NULL,
-  `solicitud_idsolicitud` int(11) NOT NULL,
-  `usuario_idusuario` int(11) NOT NULL
+  `solicitud_idsolicitud` int(11) DEFAULT NULL,
+  `usuario_idusuario` int(11) NOT NULL,
+  `solicitud_empresa_idsolicitud_empresa` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish2_ci;
 
 -- --------------------------------------------------------
@@ -77,6 +78,13 @@ CREATE TABLE `empresa` (
   `email_empresa` varchar(50) CHARACTER SET utf8 DEFAULT NULL,
   `estado` tinyint(1) DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish2_ci;
+
+--
+-- Volcado de datos para la tabla `empresa`
+--
+
+INSERT INTO `empresa` (`idempresa`, `ruc_empresa`, `codigo_empresa`, `nombre_empresa`, `ciudad_empresa`, `direccion_empresa`, `telefono_empresa`, `email_empresa`, `estado`) VALUES
+(1, '00023423482', 'CALU', 'CALTU', 'AMABTO', 'VIA AL QUISHPE', '09898787688', 'caltuaaaa@gmail.com', 1);
 
 -- --------------------------------------------------------
 
@@ -169,7 +177,8 @@ INSERT INTO `permiso` (`idpermiso`, `nombre`) VALUES
 (2, 'Servicios'),
 (3, 'Clientes'),
 (4, 'Solicitudes'),
-(5, 'Configuracion');
+(5, 'Configuracion'),
+(6, 'Ensayos');
 
 -- --------------------------------------------------------
 
@@ -283,6 +292,7 @@ CREATE TABLE `solicitud` (
   `fecha_solicitud` date DEFAULT NULL,
   `tipo_cliente_solicitud` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `observaciones` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
+  `observaciones_cliente` varchar(300) COLLATE utf8_spanish2_ci DEFAULT NULL,
   `forma_de_pago` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `fecha_estimada_solicitud` date DEFAULT NULL,
   `usuario_idusuario` int(11) NOT NULL,
@@ -297,8 +307,8 @@ CREATE TABLE `solicitud` (
 -- Volcado de datos para la tabla `solicitud`
 --
 
-INSERT INTO `solicitud` (`idsolicitud`, `numero_solicitud`, `numero_orden_trabajo_solicitud`, `fecha_solicitud`, `tipo_cliente_solicitud`, `observaciones`, `forma_de_pago`, `fecha_estimada_solicitud`, `usuario_idusuario`, `cliente_idcliente`, `total_solicitud`, `subtotal`, `iva`, `estado`) VALUES
-(8, '435', '345', '2019-03-13', 'Activo', 'Copra para aa a a a a a a a a a frff4f', 'Efectivo', '2019-04-13', 2, 2, '49.69', '44.37', '5.32', 0);
+INSERT INTO `solicitud` (`idsolicitud`, `numero_solicitud`, `numero_orden_trabajo_solicitud`, `fecha_solicitud`, `tipo_cliente_solicitud`, `observaciones`, `observaciones_cliente`, `forma_de_pago`, `fecha_estimada_solicitud`, `usuario_idusuario`, `cliente_idcliente`, `total_solicitud`, `subtotal`, `iva`, `estado`) VALUES
+(8, '435', '345', '2019-03-13', 'Activo', 'Copra para aa a a a a a a a a a frff4f', NULL, 'Efectivo', '2019-04-13', 2, 2, '49.69', '44.37', '5.32', 0);
 
 -- --------------------------------------------------------
 
@@ -313,13 +323,24 @@ CREATE TABLE `solicitud_empresa` (
   `fecha_solicitud` date DEFAULT NULL,
   `tipo_cliente_solicitud` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `observaciones` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
+  `observaciones_cliente` varchar(200) COLLATE utf8_spanish2_ci NOT NULL,
   `forma_de_pago` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `fecha_estimada_solicitud` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `usuario_idusuario` int(11) NOT NULL,
   `empresa_idempresa` int(11) NOT NULL,
   `total_solicitud` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
+  `subtotal` varchar(45) COLLATE utf8_spanish2_ci NOT NULL,
+  `iva` varchar(45) COLLATE utf8_spanish2_ci NOT NULL,
   `estado` tinyint(1) DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish2_ci;
+
+--
+-- Volcado de datos para la tabla `solicitud_empresa`
+--
+
+INSERT INTO `solicitud_empresa` (`idsolicitud_empresa`, `numero_solicitud`, `numero_orden_trabajo_solicitud`, `fecha_solicitud`, `tipo_cliente_solicitud`, `observaciones`, `observaciones_cliente`, `forma_de_pago`, `fecha_estimada_solicitud`, `usuario_idusuario`, `empresa_idempresa`, `total_solicitud`, `subtotal`, `iva`, `estado`) VALUES
+(1, '4345345', '352345', '2019-03-22', 'Activo', 'PRUEBA DE EMPRESA', '', 'EFECTIVO', '2019-03-24', 2, 1, '', '678', '74.82', 0),
+(2, '234234', '234234', '2019-03-22', 'ACTIVO', 'SEGUNDA PRUEBA DE EMPRESA', '', 'Efectivo', '2019-03-24', 2, 1, '1085.88', '969.54', '116.34', 1);
 
 -- --------------------------------------------------------
 
@@ -332,6 +353,7 @@ CREATE TABLE `solicitud_ensayo` (
   `descripcion_solicitud_ensayo` varchar(200) CHARACTER SET utf8 DEFAULT NULL,
   `marca_solicitud_ensayo` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `cantidad` int(11) DEFAULT NULL,
+  `cantidad_muestra` int(11) DEFAULT NULL,
   `precio` varchar(45) COLLATE utf8_spanish2_ci NOT NULL,
   `solicitud_idsolicitud` int(11) NOT NULL,
   `servicios_idservicios` int(11) NOT NULL
@@ -341,9 +363,9 @@ CREATE TABLE `solicitud_ensayo` (
 -- Volcado de datos para la tabla `solicitud_ensayo`
 --
 
-INSERT INTO `solicitud_ensayo` (`idsolicitud_ensayo`, `descripcion_solicitud_ensayo`, `marca_solicitud_ensayo`, `cantidad`, `precio`, `solicitud_idsolicitud`, `servicios_idservicios`) VALUES
-(9, '', '', 1, '22', 8, 12),
-(10, '', '', 1, '22.37', 8, 11);
+INSERT INTO `solicitud_ensayo` (`idsolicitud_ensayo`, `descripcion_solicitud_ensayo`, `marca_solicitud_ensayo`, `cantidad`, `cantidad_muestra`, `precio`, `solicitud_idsolicitud`, `servicios_idservicios`) VALUES
+(9, '', '', 1, 30, '22', 8, 12),
+(10, '', '', 1, 10, '22.37', 8, 11);
 
 -- --------------------------------------------------------
 
@@ -356,9 +378,25 @@ CREATE TABLE `solicitud_ensayo_empresa` (
   `descripcion_solicitud_ensayo` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `marca_solicitud_ensayo` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
   `cantidad` varchar(45) CHARACTER SET utf8 DEFAULT NULL,
+  `cantidad_muestra` int(11) DEFAULT NULL,
+  `precio` varchar(45) COLLATE utf8_spanish2_ci NOT NULL,
   `servicios_idservicios` int(11) NOT NULL,
   `solicitud_empresa_idsolicitud` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish2_ci;
+
+--
+-- Volcado de datos para la tabla `solicitud_ensayo_empresa`
+--
+
+INSERT INTO `solicitud_ensayo_empresa` (`idsolicitud_ensayo_empresa`, `descripcion_solicitud_ensayo`, `marca_solicitud_ensayo`, `cantidad`, `cantidad_muestra`, `precio`, `servicios_idservicios`, `solicitud_empresa_idsolicitud`) VALUES
+(1, 'PRIMERO', 'ACME', '12', 2, '16.88', 9, 1),
+(2, 'SEGUNDO', 'ACME', '5', 3, '22', 10, 1),
+(3, 'TERCERO', 'ACME', '6', 4, '22', 12, 1),
+(4, 'CUARTO', 'ACME', '8', 5, '22.37', 11, 1),
+(5, '1', 'A', '1', 6, '16.88', 9, 2),
+(6, '2', 'B', '13', 7, '22', 10, 2),
+(7, '3', 'C', '12', 8, '22', 12, 2),
+(8, '4', 'D', '18', 9, '22.37', 11, 2);
 
 -- --------------------------------------------------------
 
@@ -466,11 +504,12 @@ CREATE TABLE `usuario_permiso` (
 --
 
 INSERT INTO `usuario_permiso` (`idusuario_permiso`, `usuario_idusuario`, `permiso_idpermiso`) VALUES
-(6, 2, 1),
-(7, 2, 2),
-(8, 2, 3),
-(9, 2, 4),
-(10, 2, 5);
+(11, 2, 1),
+(12, 2, 2),
+(13, 2, 3),
+(14, 2, 4),
+(15, 2, 5),
+(16, 2, 6);
 
 --
 -- Índices para tablas volcadas
@@ -488,7 +527,8 @@ ALTER TABLE `cliente`
 ALTER TABLE `delagar_solicitud`
   ADD PRIMARY KEY (`iddelagar_solicitud`),
   ADD KEY `fk_delagar_solicitud_solicitud1_idx` (`solicitud_idsolicitud`),
-  ADD KEY `fk_delagar_solicitud_usuario1_idx` (`usuario_idusuario`);
+  ADD KEY `fk_delagar_solicitud_usuario1_idx` (`usuario_idusuario`),
+  ADD KEY `fk_delagar_solicitud_solicitud_empresa1_idx` (`solicitud_empresa_idsolicitud_empresa`);
 
 --
 -- Indices de la tabla `empresa`
@@ -644,7 +684,7 @@ ALTER TABLE `delagar_solicitud`
 -- AUTO_INCREMENT de la tabla `empresa`
 --
 ALTER TABLE `empresa`
-  MODIFY `idempresa` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idempresa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `laboratorio`
@@ -668,7 +708,7 @@ ALTER TABLE `norma_requisito`
 -- AUTO_INCREMENT de la tabla `permiso`
 --
 ALTER TABLE `permiso`
-  MODIFY `idpermiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idpermiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `precio_muestra`
@@ -704,7 +744,7 @@ ALTER TABLE `solicitud`
 -- AUTO_INCREMENT de la tabla `solicitud_empresa`
 --
 ALTER TABLE `solicitud_empresa`
-  MODIFY `idsolicitud_empresa` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idsolicitud_empresa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `solicitud_ensayo`
@@ -716,7 +756,7 @@ ALTER TABLE `solicitud_ensayo`
 -- AUTO_INCREMENT de la tabla `solicitud_ensayo_empresa`
 --
 ALTER TABLE `solicitud_ensayo_empresa`
-  MODIFY `idsolicitud_ensayo_empresa` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idsolicitud_ensayo_empresa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `tiempo_entrega`
@@ -746,7 +786,7 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de la tabla `usuario_permiso`
 --
 ALTER TABLE `usuario_permiso`
-  MODIFY `idusuario_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idusuario_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- Restricciones para tablas volcadas
@@ -757,6 +797,7 @@ ALTER TABLE `usuario_permiso`
 --
 ALTER TABLE `delagar_solicitud`
   ADD CONSTRAINT `fk_delagar_solicitud_solicitud1` FOREIGN KEY (`solicitud_idsolicitud`) REFERENCES `solicitud` (`idsolicitud`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  ADD CONSTRAINT `fk_delagar_solicitud_solicitud_empresa1` FOREIGN KEY (`solicitud_empresa_idsolicitud_empresa`) REFERENCES `solicitud_empresa` (`idsolicitud_empresa`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   ADD CONSTRAINT `fk_delagar_solicitud_usuario1` FOREIGN KEY (`usuario_idusuario`) REFERENCES `usuario` (`idusuario`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 --
