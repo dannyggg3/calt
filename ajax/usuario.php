@@ -191,6 +191,7 @@ switch ($_GET["op"]){
 			in_array(4, $valores)?$_SESSION['Solicitudes']=1:$_SESSION['Solicitudes']=0;
 			in_array(5, $valores)?$_SESSION['Configuracion']=1:$_SESSION['Configuracion']=0;
 			in_array(6, $valores)?$_SESSION['Ensayos']=1:$_SESSION['Ensayos']=0;
+			
 
 			
 	
