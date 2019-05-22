@@ -7,25 +7,15 @@ $usuario=new Usuario();
 $clavedes;
 
 $idusuario=isset($_POST["idusuario"])? limpiarCadena($_POST["idusuario"]):"";
-
 $nombre_usuario=isset($_POST["nombre_usuario"])? limpiarCadena($_POST["nombre_usuario"]):"";
-
 $cedula_usuario=isset($_POST["cedula_usuario"])? limpiarCadena($_POST["cedula_usuario"]):"";
-
 $direccion_usuario=isset($_POST["direccion_usuario"])? limpiarCadena($_POST["direccion_usuario"]):"";
-
 $telefono_usuario=isset($_POST["telefono_usuario"])? limpiarCadena($_POST["telefono_usuario"]):"";
-
 $celular_usuario=isset($_POST["celular_usuario"])? limpiarCadena($_POST["celular_usuario"]):"";
-
 $email_usuario=isset($_POST["email_usuario"])? limpiarCadena($_POST["email_usuario"]):"";
-
 $cargo_usuario=isset($_POST["cargo_usuario"])? limpiarCadena($_POST["cargo_usuario"]):"";
-
 $login_usuario=isset($_POST["login_usuario"])? limpiarCadena($_POST["login_usuario"]):"";
-
 $clave_usuario=isset($_POST["clave_usuario"])? limpiarCadena($_POST["clave_usuario"]):"";
-
 $imagen=isset($_POST["imagen"])? limpiarCadena($_POST["imagen"]):"";
 
 switch ($_GET["op"]){
