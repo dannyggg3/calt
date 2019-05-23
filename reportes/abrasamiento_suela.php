@@ -60,7 +60,6 @@ $html='
 		</TD>
 	</TR>
 </TABLE>
-<BR>
 <TABLE WIDTH=755 CELLPADDING=5 CELLSPACING=0>
 	<COL WIDTH=743>
 	<TR>
@@ -490,6 +489,7 @@ $html='
 		</TD>
 	</TR>
 </TABLE>
+<BR>
 <TABLE WIDTH=743 CELLPADDING=7 CELLSPACING=0 BGCOLOR="#a6a6a6">
 	<COL WIDTH=727>
 	<TR>
@@ -767,20 +767,8 @@ $html='
 </P>
 <P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
 </P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
-<P LANG="es-EC" STYLE="margin-bottom: 0.11in"><BR><BR>
-</P>
+
+
 <CENTER>
 	<TABLE WIDTH=566 CELLPADDING=7 CELLSPACING=0>
 		<COL WIDTH=269>

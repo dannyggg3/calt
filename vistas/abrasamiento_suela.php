@@ -48,7 +48,7 @@ if($_SESSION['Ensayos']==1)
 
     <div class="main-content" id="formularioregistros">
 
-    <h2>FORMULARIO CLIENTE</h2>
+    <h2>ABRASAMIENTO DE SUELA</h2>
 
     <div class="col-md-12">
       <div class="panel panel-primary">
