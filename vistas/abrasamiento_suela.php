@@ -20,33 +20,25 @@ if($_SESSION['Ensayos']==1)
     <table id="tbllistado" class="table responsive">
     <thead>
       <!-- titulos de las tablas -->
-      <th>Opciones</th>
-        <th>Cédula</th>
-        <th>Codigo</th>
-        <th>Nombre</th>
-        <th>Teléfono</th>
-        <th>Ciudad</th>
-        <th>Dirección</th>
-        <th>Cargo</th>
-        <th>Email</th>
-        <th>Estado</th>
+        <th>Opciones</th>
+        <th>Tipo</th>
+        <th>Fecha</th>
+        <th>Num-Solicitud</th>
+        <th>Cod-Cliente</th>
+        <th>Nom-Cliente</th>
       </thead>
       <tbody>                            
       </tbody>
       <tfoot>
       <th>Opciones</th>
-        <th>Cédula</th>
-        <th>Codigo</th>
-        <th>Nombre</th>
-        <th>Teléfono</th>
-        <th>Ciudad</th>
-        <th>Dirección</th>
-        <th>Cargo</th>
-        <th>Email</th>
-        <th>Estado</th>
+        <th>Tipo</th>
+        <th>Fecha</th>
+        <th>Num-Solicitud</th>
+        <th>Cod-Cliente</th>
+        <th>Nom-Cliente</th>
       </tfoot>
     </table>
-
+ 
   
     
     </div>
@@ -65,7 +57,7 @@ if($_SESSION['Ensayos']==1)
                          
                           <div class="form-group col-lg-6 col-md-6 col-sm-6 col-xs-12">
                             <label>Tipo(*):</label>
-                            <input type="hidden" name="idalumno" id="idalumno">
+                            <input type="hidden" name="idtipo_ensayo_solicitd" id="idtipo_ensayo_solicitd">
                             <select id="tipo_cliente" name="tipo_cliente" class="form-control selectpicker" data-live-search="true"  required>
                             <option value="">--SELECCIONE--</option>
                             <option value="Clientes">Clientes</option>
@@ -155,7 +147,7 @@ if($_SESSION['Ensayos']==1)
                             </tr> 
                             </thead> 
                             <tbody> 
-                            <tr> <td>Suela puliuretano inyectado doble densidad</td> <td><input id="v16" name="v16" type="text" class="form-control" required></td><td><input id="v17" name="v17" type="text" class="form-control"  required></td><td ><input id="v18" name="v18" type="text" class="form-control"  required></td><td rowspan="3"><input id="v19" name="v19" type="text" class="form-control"  required></td> <td rowspan="3"><input id="v20" name="v20" type="text" class="form-control"  required></td> <td ><input id="21" name="21" type="text" class="form-control"  required></td></tr> 
+                            <tr> <td>Suela puliuretano inyectado doble densidad</td> <td><input id="v16" name="v16" type="text" class="form-control" required></td><td><input id="v17" name="v17" type="text" class="form-control"  required></td><td ><input id="v18" name="v18" type="text" class="form-control"  required></td><td rowspan="3"><input id="v19" name="v19" type="text" class="form-control"  required></td> <td rowspan="3"><input id="v20" name="v20" type="text" class="form-control"  required></td> <td ><input id="v21" name="v21" type="text" class="form-control"  required></td></tr> 
                             <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v22" name="v22" type="text" class="form-control"  required></td><td><input id="v23" name="v23" type="text" class="form-control"  required></td><td ><input id="v24" name="v24" type="text" class="form-control"  required></td> <td ><input id="v25" name="v25" type="text" class="form-control"  required></td></tr> 
                             <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v26" name="v26" type="text" class="form-control"  required></td><td><input id="v27" name="v27" type="text" class="form-control"  required></td><td ><input id="v28" name="v28" type="text" class="form-control"  required></td><td ><input id="v29" name="v29" type="text" class="form-control"  required></td> </tr> 
 
@@ -220,7 +212,7 @@ if($_SESSION['Ensayos']==1)
                           
 
 
-                       <!-- <div class="form-group">
+                       <div class="form-group">
                                     
                                      <div class="col-sm-2">
                                      <button class="form-control btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i> Guardar</button>
@@ -232,7 +224,7 @@ if($_SESSION['Ensayos']==1)
                                      <button class="form-control btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
                                      </div>
                        </div>
-                         -->
+                        
                          
                         
                      <!-- BOTONES DE UARDAR Y CANCELAR -->
