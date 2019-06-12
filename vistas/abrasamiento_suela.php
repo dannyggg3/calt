@@ -122,12 +122,16 @@ if($_SESSION['Ensayos']==1)
                             <th>MUESTRA</th> 
                             <th>DIAMETRO INICIAL (mm)</th> 
                             <th>MASA INICIAL (mgr)</th> 
+                            <th>MASA AGUA + PROBETA</th> 
+                            <th>MASA + AGUA</th> 
+                            <th>VARIABLE</th> 
+                            <th>MASA FINAL</th> 
                             </tr> 
                             </thead> 
                             <tbody> 
-                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v7" name="v7" type="text" class="form-control"  required></td></td><td><input id="v8" name="v8" type="text" class="form-control"  required></td><td><input id="v9" name="v9" type="text" class="form-control"  required></td> </tr> 
-                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v10" name="v10" type="text" class="form-control"  required></td></td><td><input id="v11" name="v11" type="text" class="form-control"  required></td><td><input id="v12" name="v12" type="text" class="form-control"  required></td> </tr> 
-                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v13" name="v13" type="text" class="form-control"  required></td></td><td><input id="v14" name="v14" type="text" class="form-control"  required></td><td><input id="v15" name="v15" type="text" class="form-control"  required></td> </tr> 
+                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v7" name="v7" type="text" class="form-control"  required></td></td><td><input id="v8" name="v8" type="text" class="form-control"  required></td><td><input id="v9" name="v9" type="text" class="form-control"  required></td><td><input id="maPro1" name="maPro1" type="text" class="form-control"  required></td><td><input id="maAga1" name="maAga1" type="text" class="form-control"  required></td><td><input id="variabl1" name="variabl1" type="text" class="form-control"  required></td><td><input id="mafinal1" name="mafinal1" type="text" class="form-control"  required></td> </tr> 
+                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v10" name="v10" type="text" class="form-control"  required></td></td><td><input id="v11" name="v11" type="text" class="form-control"  required></td><td><input id="v12" name="v12" type="text" class="form-control"  required></td> <td><input id="maPro2" name="maPro2" type="text" class="form-control"  required></td><td><input id="maAga2" name="maAga2" type="text" class="form-control"  required></td><td><input id="variabl2" name="variabl2" type="text" class="form-control"  required></td><td><input id="mafinal2" name="mafinal2" type="text" class="form-control"  required></td> </tr> 
+                            <tr> <td>Suela puliuretano inyectado doble densidad</td><td><input id="v13" name="v13" type="text" class="form-control"  required></td></td><td><input id="v14" name="v14" type="text" class="form-control"  required></td><td><input id="v15" name="v15" type="text" class="form-control"  required></td> <td><input id="maPro3" name="maPro4" type="text" class="form-control"  required></td><td><input id="maAga3" name="maAga3" type="text" class="form-control"  required></td><td><input id="variabl3" name="variabl3" type="text" class="form-control"  required></td><td><input id="mafinal3" name="mafinal3" type="text" class="form-control"  required></td> </tr> 
                              </tbody> 
                              </table> 
                           </div>
@@ -156,7 +160,7 @@ if($_SESSION['Ensayos']==1)
                           </div>
 
                           <div  class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12" >
-                            <h4>3.3 DETERMINACION DE LA RESISTENCIA A LA ABRACION:</h4> 
+                            <h4>3.3 DETERMINACION DE LA RESISTENCIA A LA ABRACION: <button type="button" class="btn btn-primary" onclick="calResisAbra()">CALCULAR</button> </h4> 
                             <table class="table table-bordered"> 
                             <thead> 
                             <tr> 
